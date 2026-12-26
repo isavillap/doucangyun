@@ -6,7 +6,7 @@
 :root{color-scheme:dark}
 *{box-sizing:border-box;border-radius:0}html,body{height:100%}[hidden]{display:none!important}
 body{margin:0;background:#1b3a2a;color:#f7f1d6;font:17px/1.45 "Brand regular",Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,80px);padding:20px}
-aside{position:relative;width:340px;flex:0 1 340px}aside img{display:block;width:100%;margin:-30px 0 -34px}aside h1{letter-spacing:-.02em;font:400 38px/1.05 "Brand medium",sans-serif;margin:0 0 12px}aside ol{padding-left:22px;margin:0}aside li{margin:8px 0}
+aside{position:relative;width:420px;flex:0 1 420px;max-height:100%;overflow-y:auto;scrollbar-width:none;font-size:16px}aside img{display:block;width:230px;margin:-20px 0 -20px -48px}aside h1{letter-spacing:-.02em;font:400 34px/1.05 "Brand medium",sans-serif;margin:0 0 12px}aside h2{font:400 18px/1.2 "Brand medium",sans-serif;margin:20px 0 6px}aside h1{text-wrap:balance}aside p{margin:0 0 10px;text-wrap:pretty}aside a{color:inherit;text-underline-offset:3px}aside .fine{font-size:13px;opacity:.75;margin:18px 0}
 aside button{font:400 17px/1 "Brand medium",sans-serif;min-height:46px;padding:0 22px;border:0;background:#f7f1d6;color:#17251a;cursor:pointer}
 #phone{position:relative;width:390px;flex:none;height:min(844px,100%);background:#0b1f15;border:6px solid #07140d;overflow:hidden;display:flex;flex-direction:column;}
 #scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}#page{overflow-x:clip;min-height:100%}
@@ -29,7 +29,7 @@ aside button{font:400 17px/1 "Brand medium",sans-serif;min-height:46px;padding:0
 #card{border:0;padding:12px;background:#fff;color:inherit;font:inherit;text-align:left;width:248px;cursor:pointer}#card span{display:flex;align-items:center;gap:8px;font-size:13px;color:#5c5c5c}#card span img{width:24px;height:24px;object-fit:contain;background:#0b1f15;padding:3px}#card strong{display:block;font-weight:400;margin:8px 0}#cardart{display:block;width:100%;height:180px;object-fit:cover}#card small{display:block;border-top:1px solid #e6e6e6;margin-top:10px;padding-top:8px;font-size:13px;color:#6b6b6b}
 #chat footer{padding:12px 14px 22px;border-top:1px solid #d9d9d9;color:#6b6b6b;font-size:14px;text-align:center}
 @media(max-width:480px){#status{display:none}#capsule{top:12px}#chat header{padding-top:16px}}
-@media(max-width:719px){aside{display:none}}
+@media(max-height:760px){aside img{display:none}}@media(max-width:719px){aside{display:none}}
 @media(max-width:480px){body{padding:0}#phone{width:100%;height:100%;border:0;}}
 /*CSS*/
 </style></head><body>
@@ -43,7 +43,7 @@ aside button{font:400 17px/1 "Brand medium",sans-serif;min-height:46px;padding:0
 <div class="msg"><div class="who">L</div><button id="card" type="button"><span><img id="cardlogo" alt=""><span class="appname"></span></span><strong>Prize coffee for China’s cafés</strong><img id="cardart" alt=""><small>Mini program. Tap to open</small></button></div></div><footer>Sample chat, for the mock-up only</footer></section>
 <div id="toast" role="status" hidden></div>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div><b id="mt"></b><p id="mc"></p><span><button id="mno" type="button"></button><button id="mok" type="button"></button></span></div></div></main>
-<aside><img src="PRESSED" alt="Logo: a small tree growing from a coffee cup"><h1>Play both sides</h1><ol><li>Start as a café and fill in a sample profile.</li><li>Open a lot and ask for a sample.</li><li>Switch to the producer side and answer the request.</li><li>Use the round button at the top right to see how the app opens from a chat.</li></ol><p>Portfolio concept for a WeChat mini program, not affiliated with WeChat. Cafés and farm lots are real, from public sources, and are not partners. Deals are practice only.</p><button id="reset" type="button">Start over</button></aside>
+<aside><img src="PRESSED" alt="Logo: a small tree growing from a coffee cup"><h1>Prize coffee, direct to China’s cafés</h1><p>豆仓云 connects Latin American coffee growers with independent cafés in China. Cafés say what they want to serve and get lots ranked by fit. Growers list a harvest and see which cafés suit it. Both see the full cost delivered in China, and cafés can share one shipment to split the fixed costs.</p><h2>Why China</h2><p>Shanghai had <a href="https://dailycoffeenews.com/2026/09/14/shanghai-coffee-boom-intensifies-competition-for-quality-coffees/" target="_blank" rel="noopener">10,336 coffee shops in 2025</a>, up from 6,193 in 2021. China’s coffee imports <a href="https://govt.chinadaily.com.cn/s/202602/26/WS69a15916498e23165e06db34/domestic-demand-takes-center-stage.html" target="_blank" rel="noopener">passed ¥12 billion</a> that year, up 73%.</p><h2>What it could change</h2><p>Small cafés could buy rare lots without filling a shipment alone. Small farms could reach buyers they would struggle to find from abroad.</p><p class="fine">Portfolio concept, not affiliated with WeChat. The cafés and farms shown are not partners.</p><button id="reset" type="button">Start over</button></aside>
 <script>{
 /*APP*/
 }</script></body></html>
