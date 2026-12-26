@@ -37,16 +37,6 @@ G = lambda v: (v, v, v)
 def cut(ctx, draw, w=16):
     """Clear a margin around a shape, so neighbours stay apart on the coarse grid."""
     ctx.save(); ctx.set_operator(C.OPERATOR_CLEAR); draw(w); ctx.restore(); draw(0)
-def branch(ctx):
-    # two cherries under one broad leaf
-    leaf(ctx, 610, 60, 560, 2.86, G(1), G(.5), G(0), .25)
-    stem(ctx, [(600, 60), (560, 200), (500, 260), (470, 380)], 24, G(.6)); stem(ctx, [(600, 60), (420, 200), (290, 300), (250, 400)], 24, G(.6))
-    for x, y, r in [(225, 520, 135), (500, 545, 135)]:
-        def one(w, x=x, y=y, r=r):
-            if w: ctx.arc(x, y, r+w, 0, 7); ctx.fill(); return
-            g = C.RadialGradient(x-r*.35, y-r*.4, r*.1, x, y, r); [g.add_color_stop_rgba(t, v, v, v, 1) for t, v in ((0, 1), (.62, .7), (1, .3))]
-            ctx.arc(x, y, r, 0, 7); ctx.set_source(g); ctx.fill(); ctx.set_operator(C.OPERATOR_CLEAR); ctx.arc(x+r*.3, y+r*.5, 27, 0, 7); ctx.fill(); ctx.set_operator(C.OPERATOR_OVER)
-        cut(ctx, one, 20)
 def blossom(ctx):
     # a single open flower with five rounded petals, tilted
     stem(ctx, [(330, 420), (300, 560), (240, 640), (250, 800)], 24, G(.55)); leaf(ctx, 262, 700, 300, -.35, G(1), G(.5), G(0), .24)
@@ -104,6 +94,22 @@ def dots(name, fn, scale, W=640, H=560, cell=20):
     c.fill(); o.write_to_png(OUT+name+'.png')
     Image.open(OUT+name+'.png').convert('RGBA').quantize(16, method=Image.Quantize.FASTOCTREE).save(OUT+name+'.png')
 
+def latte(name='latte', W=640, H=560, cell=20):
+    """A latte from above, placed cell by cell so the heart keeps its notch."""
+    o, c = surf(W, H); rgba(c, (1, .945, .80)); cx, cy = 19, 11
+    heart = ['..###...###..', '.#####.#####.', '#############', '#############', '#############', '.###########.', '..#########..', '...#######...', '....#####....', '.....###.....', '......#......']
+    for j in range(H//cell):
+        for i in range(W//cell):
+            x, y = i-cx, j-cy; r = math.hypot(x, y); d = 0; hx, hy = x+6, y+5
+            on = lambda p, q: 0 <= q < len(heart) and 0 <= p < 13 and heart[q][p] == '#'
+            if 8.6 <= r <= 10.6: d = 14                                   # rim
+            elif x > 0 and abs(y) <= 1 and 10.6 < r <= 14.2: d = 14       # handle
+            elif on(hx, hy): d = 14
+            elif r < 8.6 and not any(on(hx+a, hy+b) for a in (-1, 0, 1) for b in (-1, 0, 1)): d = 6   # coffee
+            if d: c.rectangle(i*cell+(cell-d)/2, j*cell+(cell-d)/2, d, d)
+    c.fill(); o.write_to_png(OUT+name+'.png')
+    Image.open(OUT+name+'.png').convert('RGBA').quantize(16, method=Image.Quantize.FASTOCTREE).save(OUT+name+'.png')
+
 def beans_photo(path, w=750, h=1500):
     """The bean photo as a deep green duotone, calmer behind the headline."""
     im = cv2.imread(path); H, W = im.shape[:2]; ch = int(H*.80); cw = int(ch*w/h); x, y = int(W*.20), int(H*.12)
@@ -130,4 +136,5 @@ def logo(path):
     d = np.minimum(np.arange(W), W-1-np.arange(W)); e = np.clip(np.minimum(d[None], d[:, None])/110., 0, 1)[..., None]; e = e*e*(3-2*e)
     cv2.imwrite('preview/pressed.jpg', np.clip(c*e+card*(1-e), 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 84])
 logo(sys.argv[1]); beans_photo(sys.argv[2])
-for n, f, k in (('branch', branch, .66), ('blossom', blossom, .86), ('beans', beans, .74), ('brewer', brewer, .70)): dots(n, f, k)
+for n, f, k in (('blossom', blossom, .86), ('beans', beans, .74), ('brewer', brewer, .70)): dots(n, f, k)
+latte()

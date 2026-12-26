@@ -40,5 +40,5 @@ test('pitching twice does not create two deals', () => {
 test('English and Chinese have the same strings', () => assert.deepEqual(Object.keys(packs.en).sort(), Object.keys(packs.zh).sort()))
 test('every image a page uses exists', () => {
   const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..')
-  for (const f of ['bg.jpg', 'logo-light.png', 'branch.png', 'blossom.png', 'beans.png', 'brewer.png']) assert.ok(fs.existsSync(path.join(root, 'images', f)), f)
+  for (const f of ['bg.jpg', 'logo-light.png', 'latte.png', 'blossom.png', 'beans.png', 'brewer.png']) assert.ok(fs.existsSync(path.join(root, 'images', f)), f)
 })

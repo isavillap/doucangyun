@@ -1,6 +1,6 @@
 const store = require('../../utils/store'), i18n = require('../../utils/i18n'), ui = require('../../utils/ui'), data = require('../../utils/data')
 ui.page({
-  tab: 0, art: 'branch',
+  tab: 0, art: 'latte',
   data: { t: {}, city: '', cities: [], list: [], coffee: null, names: [], index: 0 },
   onShow() { this.refresh() },
   refresh() {
