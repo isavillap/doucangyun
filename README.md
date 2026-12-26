@@ -52,7 +52,7 @@ This is a front-end concept and has not been released on WeChat. It has no accou
 
 ## Branding
 - **Name:** set it in `utils/brand.js`. It appears beside the logo.
-- **Type:** Familjen Grotesk, in two weights, under the SIL Open Font License. Swap the files in `fonts/` and run `npm run fonts` to change it. Chinese uses the device font.
+- **Type:** Titles are Shodo by Yasuaki Yasumelt, with a comma, quotes and accents added by `tools/title_font.py` (see `fonts/ABOUT-shodo.txt`). Everything else is Familjen Grotesk, in two weights, under the SIL Open Font License. Swap the files in `fonts/` and run `npm run fonts` to change it. Chinese uses the device font.
 - **Images:** `python3 tools/art.py logo.png beans.jpg` redraws the logo cut-outs, the deep green bean backdrop and the dot art. It needs numpy, opencv-python, Pillow and cairocffi.
 - **Layout:** `app.wxss`. One flat glass pane, one hairline weight, cream reserved for text and the main action.
 

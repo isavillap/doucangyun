@@ -1,5 +1,5 @@
 @import "fonts/fonts.wxss";
-/* One typeface, two weights. One hairline. Cream is for text and the main action only. */
+/* Brush titles over one plain typeface in two weights. One hairline. Cream is for text and the main action only. */
 page { background: #0b1f15; color: #f7f1d6; font-size: 30rpx; line-height: 1.42; font-family: "Brand regular", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif; }
 view, input, textarea, button { box-sizing: border-box; }
 view, image, input, textarea, button { border-radius: 0; }
@@ -19,9 +19,10 @@ button::after { border: none; }
 .name { white-space: nowrap; font-size: 32rpx; }
 .pill { flex: none; margin: 0 0 0 auto; padding: 0 12rpx; width: auto; min-width: 80rpx; min-height: 80rpx; line-height: 80rpx; font-size: 27rpx; white-space: nowrap; color: #f7f1d6; background: transparent; }
 .back { margin: 0 0 0 -24rpx; font-size: 52rpx; min-width: 64rpx; }
-.h1 { position: relative; font-size: 68rpx; line-height: 0.98; letter-spacing: -2rpx; }
-.head .h1 { width: 48%; margin-top: 84rpx; }
-.head .h1.zh { font-size: 56rpx; line-height: 1.15; letter-spacing: 0; }
+.h1, .side-h { font-family: "Brand title", "Brand medium", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif; font-weight: 400; }
+.h1 { position: relative; font-size: 70rpx; line-height: 1.04; }
+.head .h1 { width: 51%; font-size: 62rpx; margin-top: 84rpx; }
+.head .h1.zh { width: 48%; font-family: "Brand medium", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif; font-size: 56rpx; line-height: 1.15; letter-spacing: 0; }
 
 .tabs { position: relative; display: flex; padding: 0 36rpx; gap: 40rpx; border-top: 1rpx solid rgba(247,241,214,0.3); background: rgba(9,31,21,0.62); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); }
 .tab { min-height: 88rpx; line-height: 88rpx; font-size: 30rpx; white-space: nowrap; color: #c3cdb8; }
@@ -140,8 +141,8 @@ button::after { border: none; }
 
 /* Dashboards and profiles */
 .side { display: flex; align-items: center; gap: 28rpx; padding: 52rpx 0; border-bottom: 1rpx solid rgba(247,241,214,0.3); }
-.side-h, .stat-n, .go, .num { font-family: "Brand medium", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif; }
-.side-h { font-size: 52rpx; line-height: 1.08; letter-spacing: -1.5rpx; }
+.stat-n, .go, .num { font-family: "Brand medium", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif; }
+.side-h { font-size: 52rpx; line-height: 1.08; }
 .go { font-size: 44rpx; line-height: 1; }
 .top-gap { margin-top: 28rpx; }
 .stats { display: flex; gap: 24rpx; margin-top: 48rpx; padding: 28rpx 0; border-top: 2rpx solid #f7f1d6; border-bottom: 1rpx solid rgba(247,241,214,0.3); }

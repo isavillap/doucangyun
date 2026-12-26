@@ -1,0 +1,6 @@
+Shodo by Yasuaki Yasumelt, from https://www.dafont.com/shodo-2.font
+Listed there as "Public domain / GPL / OFL" (checked 26 December 2026). The download has no licence file.
+
+shodo-original.ttf is the file as downloaded.
+title.woff2 is a modified copy: tools/title_font.py adds a comma, curly quotes, dashes and accented
+letters made from the font's own strokes, swaps the slashed zero for a plain one and tightens the spacing.
