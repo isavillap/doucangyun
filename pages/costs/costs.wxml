@@ -8,7 +8,8 @@
   <view wx:else class="h3">{{t.badCost}}</view>
 </view>
 <view class="pad">
-  <view wx:for="{{bars}}" wx:key="k" class="fit cost"><view class="k">{{item.name}}</view><view class="track"><view class="fill yes" style="width:{{item.w}}%"></view></view><view class="word">{{item.v}}</view></view>
+  <view wx:if="{{r}}" class="stack"><view wx:for="{{bars}}" wx:key="k" class="part p-{{item.k}}" style="width:{{item.w}}%"></view></view>
+  <view wx:for="{{bars}}" wx:key="k" class="fit"><view class="mark p-{{item.k}}"></view><view class="v">{{item.name}}</view><view class="word">{{item.v}}</view></view>
   <view class="two">
     <view wx:for="{{fields}}" wx:key="k" class="cell"><view class="label">{{item.name}}</view><input class="field" type="digit" value="{{item.v}}" data-k="{{item.k}}" bindinput="type" /></view>
   </view>

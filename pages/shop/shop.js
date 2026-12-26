@@ -1,7 +1,7 @@
 const store = require('../../utils/store'), i18n = require('../../utils/i18n'), ui = require('../../utils/ui'), data = require('../../utils/data')
 const { match } = require('../../utils/match')
 ui.page({
-  tab: -1, art: 'blossom', label: 'shopTitle',
+  tab: -1, art: 'beans', label: 'shopTitle',
   data: { t: {}, note: '', s: {}, coffee: null, parts: [], sources: [], dealId: '' },
   onLoad(q) { this.id = q.id },
   onShow() {

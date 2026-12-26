@@ -5,7 +5,7 @@ function frame(def) {
   const win = wx.getWindowInfo(), menu = wx.getMenuButtonBoundingClientRect(), t = i18n.t(), main = def.tab >= 0
   const k = win.windowWidth / 750, top = menu.top
   return {
-    zh: i18n.lang() === 'zh', headH: Math.round(top + (main ? 408 : 160) * k), artTop: Math.round(top + (main ? 14 : -40) * k),
+    zh: i18n.lang() === 'zh', headH: Math.round(top + (main ? 440 : 170) * k), artTop: Math.round(top + (main ? 78 : -24) * k),
     brand: brand.name, main, other: t.other, backL: t.back, art: '/images/' + def.art + '.png',
     top, right: win.windowWidth - menu.left + 8, head: main ? t.heads[def.tab] : '',
     tabs: main ? t.tabs.map((name, i) => ({ i, name, on: i === def.tab })) : [{ i: -1, name: t[def.label], on: true }]

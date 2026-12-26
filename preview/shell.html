@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>豆仓云 coffee app</title>
-<meta name="claude:search" content="A clickable portfolio mock-up of 豆仓云 (Doucangyun), a WeChat mini program that matches prize-winning lots from real Latin American farms with real specialty cafés in China. Pick a coffee, see café fit scores, work out landed cost and practise a deal from pitch to agreement, in English or Chinese. Green frosted-glass phone app mock-up with square folder tabs, deep green coffee-bean photo backdrop and dot art, with sourced café and auction data.">
+<meta name="claude:search" content="A clickable portfolio mock-up of 豆仓云 (Doucangyun), a WeChat mini program that matches prize-winning lots from real Latin American farms with real specialty cafés in China. Pick a coffee, see café fit scores, work out landed cost and practise a deal from pitch to agreement, in English or Chinese. Deep green glass phone app mock-up with square folder tabs, deep green coffee-bean photo backdrop and chunky pixel art, with sourced café and auction data.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&amp;text=沪京蓉穗杭渝昆&amp;display=swap">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;border-radius:0}html,body{height:100%}[hidden]{display:none!important}
-body{margin:0;background:#1b3a2a;color:#f7f1d6;font:20px/1.35 "ZT Bros Oskon 90s","Brand secondary",Georgia,serif;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,80px);padding:20px}
-aside{position:relative;width:340px;flex:0 1 340px}aside img{display:block;width:100%;margin:-30px 0 -34px}aside h1{font:400 42px/1.05 "Caffè Lungo","Caffe Lungo","Caffe Lungo DEMO","Brand primary",sans-serif;margin:0 0 12px}aside ol{padding-left:22px;margin:0}aside li{margin:8px 0}
-aside button{font:400 20px/1 "Caffe Lungo DEMO","Brand primary",sans-serif;min-height:46px;padding:0 22px;border:0;background:#f7f1d6;color:#17251a;cursor:pointer}
-#phone{position:relative;width:390px;flex:none;height:min(844px,100%);background:#0b1f15;border:9px solid #07140d;box-shadow:0 0 0 2px #5b8a70,0 26px 50px #06120c99;overflow:hidden;display:flex;flex-direction:column;}
+body{margin:0;background:#1b3a2a;color:#f7f1d6;font:17px/1.45 "Brand regular",Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,80px);padding:20px}
+aside{position:relative;width:340px;flex:0 1 340px}aside img{display:block;width:100%;margin:-30px 0 -34px}aside h1{letter-spacing:-.02em;font:400 38px/1.05 "Brand medium",sans-serif;margin:0 0 12px}aside ol{padding-left:22px;margin:0}aside li{margin:8px 0}
+aside button{font:400 17px/1 "Brand medium",sans-serif;min-height:46px;padding:0 22px;border:0;background:#f7f1d6;color:#17251a;cursor:pointer}
+#phone{position:relative;width:390px;flex:none;height:min(844px,100%);background:#0b1f15;border:6px solid #07140d;overflow:hidden;display:flex;flex-direction:column;}
 #scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}#page{overflow-x:clip;min-height:100%}
 #page .bg{position:sticky!important;top:0;height:0!important}#page .photo{position:absolute;inset:0;height:var(--ph)!important;object-fit:cover}#page img{display:block}#page .logo{height:auto!important}
 #toast{position:absolute;left:50%;top:45%;transform:translateX(-50%);background:#f7f1d6;color:#17251a;padding:14px 22px;z-index:5;white-space:nowrap}
@@ -41,7 +40,7 @@ aside button{font:400 20px/1 "Caffe Lungo DEMO","Brand primary",sans-serif;min-h
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Mini program options" hidden><div><button id="share" type="button">Send to chat</button><button id="reload" type="button">Reload</button><button id="cancel" type="button">Cancel</button></div></div>
 <section id="chat" aria-label="Sample chat" hidden><header>Lin, café buyer</header><div class="log"><time>Today</time>
 <div class="msg"><div class="who">L</div><p>Found this. It has a washed Geisha from Costa Rica.</p></div>
-<div class="msg"><div class="who">L</div><button id="card" type="button"><span><img id="cardlogo" alt=""><span class="appname"></span></span><strong>Prize coffee, meet the cafés of China</strong><img id="cardart" alt=""><small>Mini program. Tap to open</small></button></div></div><footer>Sample chat, for the mock-up only</footer></section>
+<div class="msg"><div class="who">L</div><button id="card" type="button"><span><img id="cardlogo" alt=""><span class="appname"></span></span><strong>Prize coffee for China’s cafés</strong><img id="cardart" alt=""><small>Mini program. Tap to open</small></button></div></div><footer>Sample chat, for the mock-up only</footer></section>
 <div id="toast" role="status" hidden></div>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div><b id="mt"></b><p id="mc"></p><span><button id="mno" type="button"></button><button id="mok" type="button"></button></span></div></div></main>
 <aside><img src="PRESSED" alt="Logo: a small tree growing from a coffee cup"><h1>See it as a mini program</h1><ol><li>Use the round button at the top right to close the app and reopen it from a chat.</li><li>Pick a farm lot, then open a café that fits.</li><li>Save a practice pitch and play both sides of the deal.</li><li>Check what the coffee costs once it reaches China.</li></ol><p>Portfolio concept for a WeChat mini program, not affiliated with WeChat. Cafés and farm lots are real, from public sources, and are not partners. Deals are practice only.</p><button id="reset" type="button">Start over</button></aside>

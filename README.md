@@ -36,9 +36,9 @@ This is a front-end concept and has not been released on WeChat. It has no accou
 
 ## Branding
 - **Name:** set it in `utils/brand.js`. It appears beside the logo.
-- **Fonts:** save your licensed files as `fonts/primary.otf` (Caffè Lungo) and `fonts/secondary.otf` (ZT Bros Oskon 90s), then run `npm run fonts`. Until then the app uses Patrick Hand and Instrument Serif, both under open licenses. The free Caffè Lungo demo does not allow use in apps and lacks the digits 4 and 5.
+- **Type:** Familjen Grotesk, in two weights, under the SIL Open Font License. Swap the files in `fonts/` and run `npm run fonts` to change it. Chinese uses the device font.
 - **Images:** `python3 tools/art.py logo.png beans.jpg` redraws the logo cut-outs, the deep green bean backdrop and the dot art. It needs numpy, opencv-python, Pillow and cairocffi.
-- **Colors and glass:** `app.wxss`. Every corner is square. The glass uses `backdrop-filter`, so test it on older Android phones.
+- **Layout:** `app.wxss`. One flat glass pane, one hairline weight, cream reserved for text and the main action.
 
 ## Browser version
 `index.html` opens `preview/index.html`, which runs the same source files in a phone frame with a sample chat. That framing is not part of the mini program.

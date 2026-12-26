@@ -16,7 +16,7 @@
   <view wx:if="{{error}}" class="error">{{error}}</view>
   <button wx:for="{{acts}}" wx:key="k" class="btn {{item.quiet ? 'ghost' : ''}}" data-k="{{item.k}}" bindtap="act">{{item.name}}</button>
   <view wx:if="{{waiting}}" class="notice">{{waiting}}</view>
-  <view class="kv mid"><view class="k">{{t.contact}}</view><view class="v">{{place}}</view><button class="mini" bindtap="copy">{{t.copy}}</button></view>
+  <view class="kv mid"><view class="k">{{t.contact}}</view><view class="v">{{place}}</view><button class="link" bindtap="copy">{{t.copy}}</button></view>
   <view wx:if="{{d.note}}"><view class="label">{{t.noteL}}</view><view class="body">{{d.note}}</view></view>
   <view class="h2">{{t.history}}</view>
   <view wx:for="{{log}}" wx:key="i" class="kv"><view class="v">{{item.name}}<view class="muted">{{item.who}}</view></view><view class="muted">{{item.at}}</view></view>

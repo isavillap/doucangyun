@@ -34,30 +34,43 @@ def stem(ctx, pts, w, col):
     rgba(ctx, col); ctx.set_line_width(w); ctx.set_line_cap(C.LINE_CAP_ROUND); ctx.move_to(*pts[0]); ctx.curve_to(*pts[1], *pts[2], *pts[3]); ctx.stroke()
 G = lambda v: (v, v, v)
 
+def cut(ctx, draw, w=16):
+    """Clear a margin around a shape, so neighbours stay apart on the coarse grid."""
+    ctx.save(); ctx.set_operator(C.OPERATOR_CLEAR); draw(w); ctx.restore(); draw(0)
 def branch(ctx):
-    stem(ctx, [(560, 30), (430, 170), (330, 380), (190, 760)], 11, G(.62))
-    for x, y, L, a in [(500,105,250,2.75),(470,150,250,.62),(395,260,290,2.95),(385,285,270,.75),(300,450,250,3.0),(290,480,270,.95),(222,650,190,2.7),(200,730,190,1.35)]:
-        leaf(ctx, x, y, L, a, G(.98), G(.5), G(.12))
-    for cx, cy in [(425,215),(335,372),(255,565)]:
-        for dx, dy, r in [(-34,6,31),(28,-14,33),(4,38,34),(48,40,27),(-22,-40,24)]: ball(ctx, cx+dx, cy+dy, r, G(1), G(.3))
+    # two cherries under one broad leaf
+    leaf(ctx, 610, 60, 560, 2.86, G(1), G(.5), G(0), .25)
+    stem(ctx, [(600, 60), (560, 200), (500, 260), (470, 380)], 24, G(.6)); stem(ctx, [(600, 60), (420, 200), (290, 300), (250, 400)], 24, G(.6))
+    for x, y, r in [(225, 520, 135), (500, 545, 135)]:
+        def one(w, x=x, y=y, r=r):
+            if w: ctx.arc(x, y, r+w, 0, 7); ctx.fill(); return
+            g = C.RadialGradient(x-r*.35, y-r*.4, r*.1, x, y, r); [g.add_color_stop_rgba(t, v, v, v, 1) for t, v in ((0, 1), (.62, .7), (1, .3))]
+            ctx.arc(x, y, r, 0, 7); ctx.set_source(g); ctx.fill(); ctx.set_operator(C.OPERATOR_CLEAR); ctx.arc(x+r*.3, y+r*.5, 27, 0, 7); ctx.fill(); ctx.set_operator(C.OPERATOR_OVER)
+        cut(ctx, one, 20)
 def blossom(ctx):
-    stem(ctx, [(330, 780), (250, 640), (420, 560), (350, 390)], 9, G(.7))
-    leaf(ctx, 300, 640, 260, 2.8, G(.95), G(.45), G(.12)); leaf(ctx, 330, 600, 250, .35, G(.95), G(.45), G(.12))
-    def flower(x, y, R, rot):
-        for k in range(5):
-            leaf(ctx, x, y, R, rot+k*math.tau/5, G(1), G(.66), G(.4), .17, .05)
-        for k in range(5):
-            a = rot+.63+k*math.tau/5; ctx.move_to(x, y); ctx.line_to(x+R*.42*math.cos(a), y+R*.42*math.sin(a)); rgba(ctx, G(.9)); ctx.set_line_width(5); ctx.stroke()
-            ctx.arc(x+R*.44*math.cos(a), y+R*.44*math.sin(a), 9, 0, 7); rgba(ctx, G(1)); ctx.fill()
-        ctx.arc(x, y, R*.09, 0, 7); rgba(ctx, G(.15)); ctx.fill()
-    flower(345, 250, 225, -.4); flower(150, 480, 120, .3); flower(520, 490, 105, .9)
+    # a single open flower with five rounded petals, tilted
+    stem(ctx, [(330, 420), (300, 560), (240, 640), (250, 800)], 24, G(.55)); leaf(ctx, 262, 700, 300, -.35, G(1), G(.5), G(0), .24)
+    for k in range(5):
+        a = .35+k*math.tau/5
+        def petal(w, a=a):
+            ctx.save(); ctx.translate(330, 310); ctx.rotate(a); ctx.translate(168, 0); ctx.scale(1, .62); ctx.arc(0, 0, 138+w, 0, 7); ctx.restore()
+            if not w:
+                g = C.RadialGradient(330, 310, 40, 330, 310, 310); g.add_color_stop_rgba(0, .3, .3, .3, 1); g.add_color_stop_rgba(.5, .62, .62, .62, 1); g.add_color_stop_rgba(.8, 1, 1, 1, 1); ctx.set_source(g)
+            ctx.fill()
+        cut(ctx, petal, 24)
+    ctx.save(); ctx.set_operator(C.OPERATOR_CLEAR); ctx.arc(330, 310, 92, 0, 7); ctx.fill(); ctx.restore()
+    for k in range(5):
+        a = .35+k*math.tau/5; ctx.arc(330+46*math.cos(a), 310+46*math.sin(a), 17, 0, 7); rgba(ctx, G(1)); ctx.fill()
 def beans(ctx):
     def bean(x, y, r, a):
-        ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.save(); ctx.scale(1, .68)
-        g = C.RadialGradient(-r*.3, -r*.45, r*.05, 0, 0, r*1.05); g.add_color_stop_rgba(0, 1, 1, 1, 1); g.add_color_stop_rgba(.55, .72, .72, .72, 1); g.add_color_stop_rgba(1, .22, .22, .22, 1)
-        ctx.arc(0, 0, r, 0, 7); ctx.set_source(g); ctx.fill(); ctx.restore()
-        ctx.move_to(-r*.96, r*.04); ctx.curve_to(-r*.4, -r*.34, r*.3, r*.36, r*.96, -r*.03); ctx.set_operator(C.OPERATOR_CLEAR); ctx.set_line_width(r*.13); ctx.stroke(); ctx.set_operator(C.OPERATOR_OVER); ctx.restore()
-    for b in [(420,150,128,-.7),(190,300,140,.5),(470,410,135,.2),(250,560,130,-.9),(500,660,105,-.3),(130,90,62,.9),(90,720,75,.4)]: bean(*b)
+        def body(w):
+            ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(1, .68); ctx.arc(0, 0, r+w, 0, 7)
+            if not w:
+                g = C.RadialGradient(-r*.3, -r*.5, r*.05, 0, 0, r*1.05); [g.add_color_stop_rgba(t, v, v, v, 1) for t, v in ((0, 1), (.6, .75), (1, .28))]; ctx.set_source(g)
+            ctx.fill(); ctx.restore()
+        cut(ctx, body)
+        ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.move_to(-r*1.02, r*.05); ctx.curve_to(-r*.4, -r*.32, r*.3, r*.34, r*1.02, -r*.04); ctx.set_operator(C.OPERATOR_CLEAR); ctx.set_line_width(r*.2); ctx.stroke(); ctx.restore()
+    for b in [(430, 200, 205, -.75), (200, 470, 175, .45), (500, 590, 170, -.25)]: bean(*b)
 def brewer(ctx):
     # a ribbed cone dripper on a round glass server
     def grad(x0, x1, st):
@@ -76,20 +89,20 @@ def brewer(ctx):
     for x, s in ((270, 1), (350, -1)): stem(ctx, [(x, 165), (x+65*s, 120), (x-65*s, 85), (x+15*s, 20)], 17, G(.75))
     leaf(ctx, 60, 745, 190, -.55, G(1), G(.5), G(.1)); ball(ctx, 70, 752, 34, G(1), G(.3)); ball(ctx, 126, 765, 28, G(1), G(.3))
 
-def dots(name, fn, W=640, H=800, cell=10):
-    s, ctx = surf(W, H); fn(ctx); a = arr(s).astype(np.float32)/255
+def dots(name, fn, scale, W=640, H=560, cell=20):
+    """Chunky pixels: three square sizes on a coarse grid, never touching."""
+    s, ctx = surf(W, H); ctx.translate(W-640*scale, 0); ctx.scale(scale, scale); fn(ctx); a = arr(s).astype(np.float32)/255
     gw, gh = W//cell, H//cell; small = lambda m: cv2.resize(m, (gw, gh), interpolation=cv2.INTER_AREA)
-    L, A = small(a[..., 0]), small(a[..., 3]); o, c = surf(W, H)
+    L, A = small(a[..., 0]), small(a[..., 3]); o, c = surf(W, H); rgba(c, (1, .945, .80))
     for j in range(gh):
         for i in range(gw):
-            if A[j, i] < .42: continue
+            if A[j, i] < .4: continue
             v = L[j, i]/A[j, i]
-            if v < .16: continue
-            r = cell*(.13+.37*min(1, v**1.15)); c.save(); c.translate((i+.5)*cell, (j+.5)*cell)
-            if v < .6: c.rotate(math.pi/4); r *= .86       # diamonds in shade, squares in light
-            rgba(c, (1, .945, .80), .72+.28*v); c.rectangle(-r, -r, 2*r, 2*r); c.fill(); c.restore()
-    o.write_to_png(OUT+name+'.png')
-    Image.open(OUT+name+'.png').convert('RGBA').quantize(48, method=Image.Quantize.FASTOCTREE).save(OUT+name+'.png')
+            if v < .2: continue
+            d = 14 if v > .66 else 10 if v > .42 else 6
+            c.rectangle(i*cell+(cell-d)/2, j*cell+(cell-d)/2, d, d)
+    c.fill(); o.write_to_png(OUT+name+'.png')
+    Image.open(OUT+name+'.png').convert('RGBA').quantize(16, method=Image.Quantize.FASTOCTREE).save(OUT+name+'.png')
 
 def beans_photo(path, w=750, h=1500):
     """The bean photo as a deep green duotone, calmer behind the headline."""
@@ -117,4 +130,4 @@ def logo(path):
     d = np.minimum(np.arange(W), W-1-np.arange(W)); e = np.clip(np.minimum(d[None], d[:, None])/110., 0, 1)[..., None]; e = e*e*(3-2*e)
     cv2.imwrite('preview/pressed.jpg', np.clip(c*e+card*(1-e), 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 84])
 logo(sys.argv[1]); beans_photo(sys.argv[2])
-for n, f in (('branch', branch), ('blossom', blossom), ('beans', beans), ('brewer', brewer)): dots(n, f)
+for n, f, k in (('branch', branch, .66), ('blossom', blossom, .86), ('beans', beans, .74), ('brewer', brewer, .70)): dots(n, f, k)

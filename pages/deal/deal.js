@@ -2,7 +2,7 @@ const store = require('../../utils/store'), i18n = require('../../utils/i18n'), 
 const p2 = n => String(n).padStart(2, '0')
 const when = ms => { const d = new Date(ms); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) }
 ui.page({
-  tab: -1, art: 'brewer', label: 'dealTitle',
+  tab: -1, art: 'beans', label: 'dealTitle',
   data: { t: {}, role: 'seller', d: {}, acts: [], log: [], kg: '', usd: '', error: '' },
   onLoad(q) { this.id = q.id; const d = store.deal(q.id); this.setData({ kg: String(d.kg), usd: String(d.cents / 100) }) },
   onShow() { this.refresh() },

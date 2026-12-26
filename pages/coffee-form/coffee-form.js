@@ -1,7 +1,7 @@
 const store = require('../../utils/store'), i18n = require('../../utils/i18n'), ui = require('../../utils/ui'), data = require('../../utils/data'), { toScaled } = require('../../utils/money')
 const O = Object.keys(data.origins), R = Object.keys(data.processes), V = Object.keys(data.varieties)
 ui.page({
-  tab: -1, art: 'branch', label: 'formTitle',
+  tab: -1, art: 'beans', label: 'formTitle',
   data: { t: {}, name: '', score: '', kg: '', usd: '', notes: '', o: 0, p: 0, v: 0, varieties: [], origins: [], processes: [], error: '' },
   onShow() {
     const l = i18n.lang();     this.setData({ t: i18n.t(), origins: O.map(k => data.origins[k][l]), processes: R.map(k => data.processes[k][l]), varieties: V.map(k => data.varieties[k][l]) })

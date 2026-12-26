@@ -14,14 +14,13 @@
   <view class="kv"><view class="k">{{t.varietyL}}</view><view class="v">{{s.varieties}}</view></view>
   <view class="kv"><view class="k">{{t.processL}}</view><view class="v">{{s.processes}}</view></view>
   <view wx:if="{{s.bought}}" class="kv"><view class="k">{{t.boughtL}}</view><view class="v">{{s.bought}}</view></view>
-  <view wx:for="{{sources}}" wx:key="url" class="kv mid"><view class="k">{{t.sourceL}}</view><view class="v">{{item.name}}</view><button class="mini" data-url="{{item.url}}" bindtap="copy">{{t.copy}}</button></view>
+  <view wx:for="{{sources}}" wx:key="url" class="kv mid"><view class="k">{{t.sourceL}}</view><view class="v">{{item.name}}</view><button class="link" data-url="{{item.url}}" bindtap="copy">{{t.copy}}</button></view>
   <block wx:if="{{coffee}}">
     <view class="row base"><view class="h2 grow">{{t.why}}</view><view class="pct">{{total}}%</view></view>
     <view class="muted">{{coffee.name}}</view>
     <view wx:for="{{parts}}" wx:key="key" class="fit">
       <view class="k">{{item.name}}</view>
-      <view class="track"><view class="fill {{item.level}}" style="width:{{item.points * 100 / item.max}}%"></view></view>
-      <view class="word {{item.level}}">{{item.word}}</view>
+      <view class="mark {{item.level}}"></view><view class="v">{{item.word}}</view>
     </view>
     <view class="foot">{{t.bySrc}}</view>
     <block wx:if="{{dealId}}">

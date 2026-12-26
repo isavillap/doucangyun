@@ -1,12 +1,12 @@
 <view class="bg"><image class="photo" src="/images/bg.jpg" mode="aspectFill"></image></view>
 <view class="head" style="min-height:{{ui.headH}}px">
-  <image class="art" style="top:{{ui.artTop}}px" src="{{ui.art}}" mode="widthFix"></image>
+  <image wx:if="{{ui.main}}" class="art" style="top:{{ui.artTop}}px" src="{{ui.art}}" mode="widthFix"></image>
   <view class="bar {{ui.main ? '' : 'sub'}}" style="padding-top:{{ui.top}}px;padding-right:{{ui.right}}px">
     <button wx:if="{{!ui.main}}" class="pill back" aria-label="{{ui.backL}}" bindtap="back">‹</button>
     <image class="logo" src="/images/logo-light.png" mode="widthFix"></image>
     <view wx:if="{{ui.brand}}" class="name">{{ui.brand}}</view>
-    <button class="pill" bindtap="lang">{{ui.other}}</button>
+    <button wx:if="{{ui.main}}" class="pill" bindtap="lang">{{ui.other}}</button>
   </view>
   <view wx:if="{{ui.head}}" class="h1 {{ui.zh ? 'zh' : ''}}">{{ui.head}}</view>
 </view>
-<view class="tabs"><view wx:for="{{ui.tabs}}" wx:key="i" class="tab {{item.on ? 'on' : ''}}" data-i="{{item.i}}" bindtap="goTab">{{item.name}}</view></view>
+<view class="tabs {{ui.main ? '' : 'one'}}"><view wx:for="{{ui.tabs}}" wx:key="i" class="tab {{item.on ? 'on' : ''}}" data-i="{{item.i}}" bindtap="goTab">{{item.name}}</view></view>
