@@ -14,6 +14,7 @@ ui.page({
   pickCountry(e) { this.data.country = e.currentTarget.dataset.id; this.setData({ country: this.data.country }); this.refresh() },
   add() { wx.navigateTo({ url: '/pages/coffee-form/coffee-form' }) },
   copy(e) { wx.setClipboardData({ data: e.currentTarget.dataset.url }) },
+  group(e) { wx.navigateTo({ url: '/pages/group/group?coffee=' + e.currentTarget.dataset.id }) },
   use(e) { store.setActive(e.currentTarget.dataset.id); wx.switchTab({ url: '/pages/shops/shops' }) },
   remove(e) {
     const id = e.currentTarget.dataset.id, t = this.data.t

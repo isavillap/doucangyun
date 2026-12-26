@@ -22,6 +22,7 @@ function patch(par, kids, page) {
     if (a['aria-label']) el.setAttribute('aria-label', a['aria-label'])
     if (v.tag === 'image') { const u = IMAGES[a.src]; if (u && el._u !== a.src) { el._u = a.src; el.src = u } el.alt = ''; return }
     el.onclick = a.bindtap ? () => page[a.bindtap](ev()) : null
+    if (a['open-type'] === 'share') el.onclick = () => shareCard(page.onShareAppMessage())
     if (a.bindtap && v.tag === 'view') { el.tabIndex = 0; el.setAttribute('role', 'button'); el.onkeydown = e => { if (e.key === 'Enter') el.click() } } else { el.removeAttribute('role'); el.removeAttribute('tabindex'); el.onkeydown = null }
     if (v.tag === 'input' || v.tag === 'textarea') {
       if (el.value !== String(T(a.value))) el.value = T(a.value)
@@ -86,7 +87,9 @@ document.querySelectorAll('.appname').forEach(n => { n.textContent = appName })
 let loading
 const launch = () => { $('chat').hidden = true; $('sheet').hidden = true; $('status').className = ''; $('splash').hidden = false; clearTimeout(loading); loading = setTimeout(() => { $('splash').hidden = true }, still ? 300 : 1300) }
 const close = () => { clearTimeout(loading); $('splash').hidden = true; $('sheet').hidden = true; $('chat').hidden = false; $('status').className = 'dark'; $('card').focus({ preventScroll: true }) }
-$('card').onclick = launch
+let shared = ''
+function shareCard(o) { $('card').querySelector('strong').textContent = o.title; shared = o.path; $('said').textContent = 'Want to split the shipping on this one?'; close() }
+$('card').onclick = () => { if (shared) { stack = []; wx.switchTab({ url: '/' + CONF.pages[0] }); wx.navigateTo({ url: shared }) } launch() }
 $('exit').onclick = close
 $('more').onclick = () => { $('sheet').hidden = false; $('cancel').focus() }
 $('cancel').onclick = () => { $('sheet').hidden = true; $('more').focus() }

@@ -8,6 +8,7 @@ ui.page({
     this.calc()
   },
   type(e) { this.data.f = Object.assign({}, this.data.f, { [e.currentTarget.dataset.k]: e.detail.value }); this.calc() },
+  group() { wx.navigateTo({ url: '/pages/group/group?coffee=' + this.cid }) },
   calc() {
     const f = this.data.f, t = i18n.t()
     const q = { grams: toScaled(f.kg, 3), priceCents: toScaled(f.usd, 2), freightCents: toScaled(f.freight, 2), insuranceBps: toScaled(f.ins, 2),

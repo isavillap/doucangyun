@@ -6,7 +6,8 @@
     "pages/deals/deals",
     "pages/shop/shop",
     "pages/coffee-form/coffee-form",
-    "pages/deal/deal"
+    "pages/deal/deal",
+    "pages/group/group"
   ],
   "window": {
     "navigationStyle": "custom",

@@ -16,16 +16,18 @@ A farm's auction price says little about what a café in China will pay. Freight
 ## What it does
 - **Landed cost:** takes a lot from its auction price to cost per kg and per cup in yuan, showing every step.
 - **Explainable matching:** scores each café out of 100 from published facts, and shows "No data" instead of guessing.
+- **Group orders:** cafés buy one lot from one farm together, so fixed freight and clearance are shared. Each pays by weight, and the shares always add up to the exact total.
 - **Deal flow:** moves a practice deal from pitch to agreement, with rules on who can do what and a dated history.
 
 ## Decisions worth a look
+- Splitting a bill leaves odd fen over, so they go to the largest remainders and nothing is lost or invented (`utils/group.js`).
 - Money is held in whole cents and fen, never as floating-point numbers (`utils/money.js`, `utils/landed.js`).
 - Deals follow a fixed set of allowed moves, and anything else is refused (`utils/dealflow.js`).
 - Pitching the same lot to the same café twice returns the existing deal instead of making a second one (`utils/store.js`).
 - Every café and farm lot has a source link (`utils/data.js`).
 
 ## Limits
-This is a front-end concept and has not been released on WeChat. It has no accounts, server or payments, and data stays on one device. Freight, tax and exchange rates are samples. The cafés and farms are real, from public sources, and are not partners. It is not affiliated with WeChat.
+This is a front-end concept and has not been released on WeChat. It has no accounts, server or payments, and data stays on one device, so group members are sample cafés. Freight, tax and exchange rates are samples. The cafés and farms are real, from public sources, and are not partners. It is not affiliated with WeChat.
 
 ## Run it
 1. Install WeChat DevTools and choose Import Project.

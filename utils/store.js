@@ -3,6 +3,7 @@
 const data = require('./data')
 const flow = require('./dealflow')
 const match = require('./match').match
+const group = require('./group')
 const read = (k, d) => { const v = wx.getStorageSync(k); return v === '' || v == null ? d : v }
 const write = (k, v) => wx.setStorageSync(k, v)
 
@@ -16,7 +17,21 @@ const newId = p => p + Date.now().toString(36) + Math.floor(Math.random() * 1e6)
 const shop = id => data.shops.find(s => s.id === id)
 const openDeal = (coffeeId, shopId) => deals().find(d => d.coffee.id === coffeeId && d.shopId === shopId && flow.isOpen(d))
 
+const groups = () => read('groups', [])
+const groupFor = coffeeId => groups().find(g => g.coffee.id === coffeeId)
+
 module.exports = {
+  groups, groupFor,
+  // One group per lot, so starting twice returns the first.
+  startGroup(coffee, grams, target) {
+    const old = groupFor(coffee.id)
+    if (old) return old
+    const g = group.create(newId('g'), coffee, grams, target, Date.now())
+    write('groups', [g].concat(groups()))
+    return g
+  },
+  saveGroup: g => write('groups', groups().map(x => x.id === g.id ? g : x)),
+  removeGroup: coffeeId => write('groups', groups().filter(g => g.coffee.id !== coffeeId)),
   coffees, deals, activeCoffee, shop, openDeal,
   setActive: id => write('active', id),
   addCoffee(c) { const n = Object.assign({ id: newId('c') }, c); write('coffees', [n].concat(mine())); write('active', n.id); return n },

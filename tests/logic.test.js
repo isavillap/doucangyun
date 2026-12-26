@@ -42,3 +42,24 @@ test('every image a page uses exists', () => {
   const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..')
   for (const f of ['bg.jpg', 'logo-light.png', 'latte.png', 'blossom.png', 'beans.png', 'brewer.png']) assert.ok(fs.existsSync(path.join(root, 'images', f)), f)
 })
+
+const group = require('../utils/group')
+const lot = data.lots.find(c => c.id === 'roble')
+test('group shares always add up to the exact total', () => {
+  assert.deepEqual(group.split(100, [1, 1, 1]), [34, 33, 33])
+  for (const w of [[30000, 40000, 25000, 25000], [5000, 5100, 7300], [33333, 66667]]) {
+    const g = { cents: lot.cents, members: w.map((grams, i) => ({ id: 'm' + i, grams })) }, q = group.quote(g)
+    assert.equal(q.members.reduce((n, m) => n + m.share, 0), q.all.total); assert.ok(q.members.every(m => m.saved > 0))
+  }
+})
+test('group freight agrees with the Costs page at 270 kg', () => {
+  assert.equal(group.shipment(lot.cents, 270000).total, landed({ priceCents: lot.cents, grams: 270000, freightCents: 42000, insuranceBps: 50, dutyBps: 800, vatBps: 900, clearanceFen: 150000, fx: 68200 }).total)
+})
+test('a group locks only when full, on time and with company', () => {
+  let g = group.create('g', lot, 30000, 60000, 0)
+  assert.throws(() => group.lock(g, 1)); assert.throws(() => group.create('g', lot, 1000, 60000, 0)); assert.throws(() => group.create('g', lot, 30000, 999000, 0))
+  g = group.join(g, 'you', 70000, 1); assert.equal(g.members.length, 1); assert.equal(group.status(g, 1), 'filling')
+  g = group.join(g, 's1', 40000, 1); assert.equal(group.status(g, 1), 'ready'); assert.throws(() => group.join(g, 's2', 200000, 1))
+  assert.equal(group.status(g, 15 * group.DAY), 'expired'); assert.throws(() => group.lock(g, 15 * group.DAY))
+  g = group.lock(g, 1); assert.throws(() => group.join(g, 's2', 20000, 2))
+})

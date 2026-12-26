@@ -12,7 +12,7 @@
     <view class="muted">{{item.producer}}{{item.notes}}</view>
     <view class="row base figures"><view class="grow">{{item.price}}</view><view>{{item.kg}} kg</view></view>
     <view wx:if="{{item.lot}}" class="muted">{{t.auction}}. {{t.soldL}}: {{item.buyer}}</view>
-    <view class="row acts"><button class="link" data-id="{{item.id}}" bindtap="use">{{t.use}}</button>
+    <view class="row acts"><button class="link" data-id="{{item.id}}" bindtap="use">{{t.use}}</button><button class="link" data-id="{{item.id}}" bindtap="group">{{t.groupL}}</button>
       <button wx:if="{{item.lot}}" class="link quiet" data-url="{{item.url}}" bindtap="copy">{{t.sourceL}}</button>
       <button wx:else class="link quiet" data-id="{{item.id}}" bindtap="remove">{{t.remove}}</button></view>
   </view>

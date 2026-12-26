@@ -1,0 +1,38 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<view class="hero">
+  <view class="h1">{{c.name}}</view>
+  <view class="small lift">{{c.vendor}}, {{c.place}}</view>
+</view>
+<view class="pad">
+  <view wx:if="{{started}}">
+    <view class="row base"><view class="h2 grow">{{statusText}}</view><view class="h3">{{weight}} / {{goal}} kg</view></view>
+    <view class="fill"><view wx:for="{{members}}" wx:key="id" class="part m-{{item.shade}}" style="width:{{item.w}}%"></view></view>
+    <view wx:if="{{open}}" class="muted">{{t.gCloses}} {{days}} {{t.gDays}}</view>
+  </view>
+  <view wx:if="{{!locked}}" class="two">
+    <view class="cell"><view class="label">{{t.gMine}}</view><input class="field" type="digit" value="{{mine}}" data-k="mine" bindinput="type" /></view>
+    <view wx:if="{{!started}}" class="cell"><view class="label">{{t.gGoal}}</view><input class="field" type="digit" value="{{target}}" data-k="target" bindinput="type" /></view>
+  </view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+
+  <view wx:if="{{cols.length}}" class="cmp">
+    <view class="cmp-row top"><view class="cmp-k">{{t.gPerKg}}</view><view wx:for="{{cols}}" wx:key="k" class="cmp-v">{{item.name}}<view class="muted">{{item.kg}} kg</view></view></view>
+    <view wx:for="{{rows}}" wx:key="k" wx:for-item="r" class="cmp-row"><view class="cmp-k">{{r.name}}</view><view wx:for="{{r.cells}}" wx:key="k" class="cmp-v">{{item.v}}</view></view>
+    <view class="cmp-row sum"><view class="cmp-k">{{t.total}}</view><view wx:for="{{cols}}" wx:key="k" class="cmp-v">{{item.v}}</view></view>
+  </view>
+  <view class="save"><view class="saved">{{saved}}</view><view class="body">{{savedText}}</view></view>
+
+  <button wx:if="{{!started}}" class="btn" bindtap="start">{{t.gStart}}</button>
+  <view wx:if="{{started}}">
+    <button wx:if="{{ready}}" class="btn" bindtap="lockIt">{{t.gLock}}</button>
+    <button wx:if="{{open}}" class="btn {{ready ? 'ghost' : ''}}" open-type="share">{{t.gInvite}}</button>
+    <view class="h2">{{t.gMembers}}</view>
+    <view wx:for="{{members}}" wx:key="id" class="fit"><view class="mark m-{{item.shade}}"></view><view class="v">{{item.name}}<view wx:if="{{item.city}}" class="muted">{{item.city}}</view></view><view class="word">{{item.share}}<view class="muted">{{item.kg}} kg</view></view></view>
+    <view class="fit"><view class="v">{{t.total}}</view><view class="word">{{sum}}</view></view>
+    <button wx:if="{{open && canAdd}}" class="link" bindtap="addSample">{{t.gAdd}}</button>
+    <view><button class="link quiet" bindtap="leave">{{t.gLeave}}</button></view>
+  </view>
+  <view class="foot">{{t.gNote}}</view>
+</view>
+</view>

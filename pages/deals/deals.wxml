@@ -1,6 +1,13 @@
 <include src="../../templates/top.wxml"/>
 <view class="win">
 <view class="pad">
+  <view wx:if="{{groups.length}}" class="h2 first">{{t.groupsL}}</view>
+  <view wx:for="{{groups}}" wx:key="id" class="bag tap" data-id="{{item.id}}" bindtap="openGroup">
+    <view class="row base"><view class="h3 grow">{{item.name}}</view><view>{{item.kg}}</view></view>
+    <view class="fill thin"><view class="part m-0" style="width:{{item.w}}%"></view></view>
+    <view class="strong">{{item.status}}</view>
+  </view>
+  <view wx:if="{{groups.length && list.length}}" class="h2">{{t.dealsL}}</view>
   <view wx:if="{{list.length === 0}}" class="empty"><view class="h2">{{t.noDeals}}</view><view class="body">{{t.noDealsT}}</view><button class="btn" bindtap="find">{{t.find}}</button></view>
   <view wx:for="{{list}}" wx:key="id" wx:for-item="d" class="shop" data-id="{{d.id}}" bindtap="open">
     <view class="seal">{{d.char}}</view>

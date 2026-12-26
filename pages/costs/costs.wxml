@@ -13,6 +13,7 @@
   <view class="two">
     <view wx:for="{{fields}}" wx:key="k" class="cell"><view class="label">{{item.name}}</view><input class="field" type="digit" value="{{item.v}}" data-k="{{item.k}}" bindinput="type" /></view>
   </view>
+  <button class="btn ghost" bindtap="group">{{t.groupL}}</button>
   <view class="foot">{{t.ratesNote}} {{t.cupNote}}</view>
 </view>
 </view>
