@@ -1,0 +1,44 @@
+# 豆仓云 (Doucangyun)
+
+豆仓云, roughly "bean warehouse cloud", is a portfolio concept for a WeChat mini program that matches prize-winning Latin American coffee lots with specialty cafés in China, and works out what each lot costs once it lands there. In English and Chinese.
+
+![Three phone screens: a sample chat, café matches and landed costs](docs/mockup.jpg)
+
+## The problem
+A farm's auction price says little about what a café in China will pay. Freight, insurance, duty, VAT and clearance all sit in between, and it is hard to tell which cafés would want the coffee.
+
+## What it does
+- **Landed cost:** takes a lot from its auction price to cost per kg and per cup in yuan, showing every step.
+- **Explainable matching:** scores each café out of 100 from published facts, and shows "No data" instead of guessing.
+- **Deal flow:** moves a practice deal from pitch to agreement, with rules on who can do what and a dated history.
+
+## Decisions worth a look
+- Money is held in whole cents and fen, never as floating-point numbers (`utils/money.js`, `utils/landed.js`).
+- Deals follow a fixed set of allowed moves, and anything else is refused (`utils/dealflow.js`).
+- Pitching the same lot to the same café twice returns the existing deal instead of making a second one (`utils/store.js`).
+- Every café and farm lot has a source link (`utils/data.js`).
+
+## Limits
+This is a front-end concept and has not been released on WeChat. It has no accounts, server or payments, and data stays on one device. Freight, tax and exchange rates are samples. The cafés and farms are real, from public sources, and are not partners. It is not affiliated with WeChat.
+
+## Run it
+1. Install WeChat DevTools and choose Import Project.
+2. Select this folder. It uses the test AppID, so you can try it before registering your own.
+
+`npm test` runs the logic tests. `npm run preview` rebuilds `preview/index.html`, which runs in any browser.
+
+## How it works
+- `utils/match.js`: fit score out of 100 from published facts only; gaps show as No data
+- `utils/landed.js`, `utils/money.js`: landed cost in whole cents and fen, with no floating-point money
+- `utils/dealflow.js`: which side may move a deal, and to which step, with a dated history
+- `utils/store.js`: the only file that touches storage, so this is where a server plugs in
+- `utils/data.js`: 18 real cafés and 12 real Cup of Excellence 2026 lots, each with its source link. None of them are partners. Cafés close and change, so recheck before you publish
+
+## Branding
+- **Name:** set it in `utils/brand.js`. It appears beside the logo.
+- **Fonts:** save your licensed files as `fonts/primary.otf` (Caffè Lungo) and `fonts/secondary.otf` (ZT Bros Oskon 90s), then run `npm run fonts`. Until then the app uses Patrick Hand and Instrument Serif, both under open licenses. The free Caffè Lungo demo does not allow use in apps and lacks the digits 4 and 5.
+- **Images:** `python3 tools/art.py logo.png beans.jpg` redraws the logo cut-outs, the deep green bean backdrop and the dot art. It needs numpy, opencv-python, Pillow and cairocffi.
+- **Colors and glass:** `app.wxss`. Every corner is square. The glass uses `backdrop-filter`, so test it on older Android phones.
+
+## Browser version
+`index.html` opens `preview/index.html`, which runs the same source files in a phone frame with a sample chat. That framing is not part of the mini program.

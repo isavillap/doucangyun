@@ -1,0 +1,40 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<view class="hero cover">
+  <view class="giant">{{s.char}}</view>
+  <view class="h1">{{s.name}}</view>
+  <view class="small">{{s.city}}</view>
+</view>
+<view class="pad">
+  <view class="lead">{{s.about}}</view>
+  <view class="h2">{{t.wants}}</view>
+  <view class="kv"><view class="k">{{t.contact}}</view><view class="v">{{s.area}}</view></view>
+  <view class="kv"><view class="k">{{t.roastL}}</view><view class="v">{{s.roasts}}</view></view>
+  <view class="kv"><view class="k">{{t.originsL}}</view><view class="v">{{s.origins}}</view></view>
+  <view class="kv"><view class="k">{{t.varietyL}}</view><view class="v">{{s.varieties}}</view></view>
+  <view class="kv"><view class="k">{{t.processL}}</view><view class="v">{{s.processes}}</view></view>
+  <view wx:if="{{s.bought}}" class="kv"><view class="k">{{t.boughtL}}</view><view class="v">{{s.bought}}</view></view>
+  <view wx:for="{{sources}}" wx:key="url" class="kv mid"><view class="k">{{t.sourceL}}</view><view class="v">{{item.name}}</view><button class="mini" data-url="{{item.url}}" bindtap="copy">{{t.copy}}</button></view>
+  <block wx:if="{{coffee}}">
+    <view class="row base"><view class="h2 grow">{{t.why}}</view><view class="pct">{{total}}%</view></view>
+    <view class="muted">{{coffee.name}}</view>
+    <view wx:for="{{parts}}" wx:key="key" class="fit">
+      <view class="k">{{item.name}}</view>
+      <view class="track"><view class="fill {{item.level}}" style="width:{{item.points * 100 / item.max}}%"></view></view>
+      <view class="word {{item.level}}">{{item.word}}</view>
+    </view>
+    <view class="foot">{{t.bySrc}}</view>
+    <block wx:if="{{dealId}}">
+      <view class="notice">{{t.pitched2}}</view>
+      <button class="btn" bindtap="view">{{t.view}}</button>
+    </block>
+    <block wx:else>
+      <view class="label">{{t.noteL}}</view>
+      <textarea class="field area" value="{{note}}" maxlength="400" placeholder="{{t.notePh}}" bindinput="note"></textarea>
+      <button class="btn" bindtap="pitch">{{t.pitch}}</button>
+      <view class="foot">{{t.locked}}</view>
+    </block>
+  </block>
+  <button wx:else class="btn" bindtap="add">{{t.addFirst}}</button>
+</view>
+</view>

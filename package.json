@@ -1,0 +1,10 @@
+{
+  "name": "doucangyun",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "preview": "node preview/build.js",
+    "fonts": "node tools/fonts.js && node preview/build.js"
+  }
+}

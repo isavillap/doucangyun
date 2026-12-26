@@ -1,0 +1,22 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<scroll-view scroll-x class="chips">
+  <view class="chip {{country === '' ? 'on' : ''}}" data-id="" bindtap="pickCountry">{{t.allCountries}}</view>
+  <view wx:for="{{countries}}" wx:key="id" class="chip {{country === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickCountry">{{item.name}}</view>
+</scroll-view>
+<view class="pad">
+  <button class="btn ghost" bindtap="add">{{t.add}}</button>
+  <view wx:for="{{list}}" wx:key="id" class="bag">
+    <view class="row base"><view class="h2 grow flat">{{item.name}}</view><view class="score">{{item.score}}</view></view>
+    <view class="body">{{item.place}}</view>
+    <view class="body">{{item.kind}}</view>
+    <view class="muted">{{item.producer}}{{item.notes}}</view>
+    <view class="row base figures"><view class="grow">{{item.price}}</view><view>{{item.kg}} kg</view></view>
+    <view wx:if="{{item.lot}}" class="muted">{{t.auction}}. {{t.soldL}}: {{item.buyer}}</view>
+    <view class="row acts"><button class="btn slim grow" data-id="{{item.id}}" bindtap="use">{{t.use}}</button>
+      <button wx:if="{{item.lot}}" class="btn slim ghost" data-url="{{item.url}}" bindtap="copy">{{t.sourceL}}</button>
+      <button wx:else class="btn slim ghost" data-id="{{item.id}}" bindtap="remove">{{t.remove}}</button></view>
+  </view>
+  <view class="foot">{{t.lotNote}}</view>
+</view>
+</view>

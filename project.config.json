@@ -1,0 +1,62 @@
+{
+  "description": "豆仓云: Latin American coffee lots meet specialty cafés in China",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "doucangyun",
+  "libVersion": "3.3.4",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "tests"
+      },
+      {
+        "type": "folder",
+        "value": "preview"
+      },
+      {
+        "type": "file",
+        "value": "README.md"
+      },
+      {
+        "type": "file",
+        "value": "package.json"
+      },
+      {
+        "type": "folder",
+        "value": "tools"
+      },
+      {
+        "type": "suffix",
+        "value": ".woff2"
+      },
+      {
+        "type": "suffix",
+        "value": ".otf"
+      },
+      {
+        "type": "file",
+        "value": "images/logo.png"
+      },
+      {
+        "type": "folder",
+        "value": "docs"
+      },
+      {
+        "type": "folder",
+        "value": ".github"
+      },
+      {
+        "type": "file",
+        "value": "index.html"
+      }
+    ]
+  }
+}

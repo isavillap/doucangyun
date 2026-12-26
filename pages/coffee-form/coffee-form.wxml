@@ -1,0 +1,17 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<view class="pad">
+  <view class="label">{{t.nameL}}</view><input class="field" value="{{name}}" maxlength="60" data-k="name" bindinput="type" />
+  <view class="label">{{t.originL}}</view><picker mode="selector" range="{{origins}}" value="{{o}}" data-k="o" bindchange="pick"><view class="field sel">{{origins[o]}}</view></picker>
+  <view class="label">{{t.varietyL}}</view><picker mode="selector" range="{{varieties}}" value="{{v}}" data-k="v" bindchange="pick"><view class="field sel">{{varieties[v]}}</view></picker>
+  <view class="label">{{t.processL}}</view><picker mode="selector" range="{{processes}}" value="{{p}}" data-k="p" bindchange="pick"><view class="field sel">{{processes[p]}}</view></picker>
+  <view class="two">
+    <view class="cell"><view class="label">{{t.scoreL}}</view><input class="field" type="digit" value="{{score}}" data-k="score" bindinput="type" /></view>
+    <view class="cell"><view class="label">{{t.kgL}}</view><input class="field" type="digit" value="{{kg}}" data-k="kg" bindinput="type" /></view>
+  </view>
+  <view class="label">{{t.usdL}}</view><input class="field" type="digit" value="{{usd}}" data-k="usd" bindinput="type" />
+  <view class="label">{{t.tasteL}}</view><input class="field" value="{{notes}}" maxlength="80" data-k="notes" bindinput="type" />
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <button class="btn" bindtap="save">{{t.save}}</button>
+</view>
+</view>

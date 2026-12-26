@@ -1,0 +1,27 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<view class="hero">
+  <picker wx:if="{{coffee}}" mode="selector" range="{{names}}" value="{{index}}" bindchange="pickCoffee">
+    <view class="ticket">
+      <view class="grow"><view class="small">{{t.matching}}</view><view class="h3">{{coffee.name}}</view><view class="small">{{origin}}</view></view>
+      <view class="cut">{{t.change}}</view>
+    </view>
+  </picker>
+  <button wx:else class="ticket lone" bindtap="add">{{t.addFirst}}</button>
+</view>
+<scroll-view scroll-x class="chips">
+  <view class="chip {{city === '' ? 'on' : ''}}" data-id="" bindtap="pickCity">{{t.allCities}}</view>
+  <view wx:for="{{cities}}" wx:key="id" class="chip {{city === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickCity">{{item.name}}</view>
+</scroll-view>
+<view class="pad">
+  <view wx:for="{{list}}" wx:key="id" class="shop" data-id="{{item.id}}" bindtap="open">
+    <view class="seal">{{item.char}}</view>
+    <view class="grow">
+      <view class="row"><view class="h3 grow">{{item.name}}</view><view wx:if="{{coffee}}" class="pct">{{item.total}}%</view></view>
+      <view class="muted">{{item.city}}</view>
+      <view class="body">{{item.about}}</view>
+    </view>
+  </view>
+  <view class="foot">{{t.demo}}</view>
+</view>
+</view>

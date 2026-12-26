@@ -1,0 +1,24 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<view class="hero">
+  <view class="h1">{{d.status}}</view>
+  <view class="small">{{d.coffee}} → {{d.shop}}</view>
+  <view class="row figures"><view class="grow">{{d.kg}} kg × {{d.price}}</view><view>{{d.value}}</view></view>
+</view>
+<view class="pad">
+  <view class="notice">{{t.locked}}</view>
+  <view class="label">{{t.viewAs}}</view>
+  <view class="seg"><view class="opt {{role === 'seller' ? 'on' : ''}}" data-r="seller" bindtap="role">{{t.seller}}</view><view class="opt {{role === 'shop' ? 'on' : ''}}" data-r="shop" bindtap="role">{{t.shop}}</view></view>
+  <view wx:if="{{offering}}" class="two">
+    <view class="cell"><view class="label">{{t.offerKg}}</view><input class="field" type="digit" value="{{kg}}" data-k="kg" bindinput="type" /></view>
+    <view class="cell"><view class="label">{{t.usdL}}</view><input class="field" type="digit" value="{{usd}}" data-k="usd" bindinput="type" /></view>
+  </view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <button wx:for="{{acts}}" wx:key="k" class="btn {{item.quiet ? 'ghost' : ''}}" data-k="{{item.k}}" bindtap="act">{{item.name}}</button>
+  <view wx:if="{{waiting}}" class="notice">{{waiting}}</view>
+  <view class="kv mid"><view class="k">{{t.contact}}</view><view class="v">{{place}}</view><button class="mini" bindtap="copy">{{t.copy}}</button></view>
+  <view wx:if="{{d.note}}"><view class="label">{{t.noteL}}</view><view class="body">{{d.note}}</view></view>
+  <view class="h2">{{t.history}}</view>
+  <view wx:for="{{log}}" wx:key="i" class="kv"><view class="v">{{item.name}}<view class="muted">{{item.who}}</view></view><view class="muted">{{item.at}}</view></view>
+</view>
+</view>

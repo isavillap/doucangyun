@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/shops/shops",
+    "pages/coffees/coffees",
+    "pages/costs/costs",
+    "pages/deals/deals",
+    "pages/shop/shop",
+    "pages/coffee-form/coffee-form",
+    "pages/deal/deal"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0b1f15",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#f3eccc",
+    "selectedColor": "#ffffff",
+    "backgroundColor": "#0b1f15",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/shops/shops",
+        "text": "Cafés"
+      },
+      {
+        "pagePath": "pages/coffees/coffees",
+        "text": "My coffee"
+      },
+      {
+        "pagePath": "pages/costs/costs",
+        "text": "Costs"
+      },
+      {
+        "pagePath": "pages/deals/deals",
+        "text": "Deals"
+      }
+    ],
+    "custom": true
+  },
+  "sitemapLocation": "sitemap.json"
+}

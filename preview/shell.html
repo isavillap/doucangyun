@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>豆仓云 coffee app</title>
+<meta name="claude:search" content="A clickable portfolio mock-up of 豆仓云 (Doucangyun), a WeChat mini program that matches prize-winning lots from real Latin American farms with real specialty cafés in China. Pick a coffee, see café fit scores, work out landed cost and practise a deal from pitch to agreement, in English or Chinese. Green frosted-glass phone app mock-up with square folder tabs, deep green coffee-bean photo backdrop and dot art, with sourced café and auction data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&amp;text=沪京蓉穗杭渝昆&amp;display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;border-radius:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:#1b3a2a;color:#f7f1d6;font:20px/1.35 "ZT Bros Oskon 90s","Brand secondary",Georgia,serif;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,80px);padding:20px}
+aside{position:relative;width:340px;flex:0 1 340px}aside img{display:block;width:100%;margin:-30px 0 -34px}aside h1{font:400 42px/1.05 "Caffè Lungo","Caffe Lungo","Caffe Lungo DEMO","Brand primary",sans-serif;margin:0 0 12px}aside ol{padding-left:22px;margin:0}aside li{margin:8px 0}
+aside button{font:400 20px/1 "Caffe Lungo DEMO","Brand primary",sans-serif;min-height:46px;padding:0 22px;border:0;background:#f7f1d6;color:#17251a;cursor:pointer}
+#phone{position:relative;width:390px;flex:none;height:min(844px,100%);background:#0b1f15;border:9px solid #07140d;box-shadow:0 0 0 2px #5b8a70,0 26px 50px #06120c99;overflow:hidden;display:flex;flex-direction:column;}
+#scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}#page{overflow-x:clip;min-height:100%}
+#page .bg{position:sticky!important;top:0;height:0!important}#page .photo{position:absolute;inset:0;height:var(--ph)!important;object-fit:cover}#page img{display:block}#page .logo{height:auto!important}
+#toast{position:absolute;left:50%;top:45%;transform:translateX(-50%);background:#f7f1d6;color:#17251a;padding:14px 22px;z-index:5;white-space:nowrap}
+#modal{position:absolute;inset:0;background:#0c1a10b3;z-index:6;display:flex;align-items:center;justify-content:center;padding:28px}
+#modal>div{background:#f7f1d6;color:#17251a;padding:22px;width:100%}#modal b{font-size:18px}#modal p{margin:6px 0 18px}#modal span{display:flex;gap:10px}
+#modal button{flex:1;min-height:46px;border:0;font:600 16px/1 inherit;font-family:inherit;background:#d5dfb4;color:#17251a;cursor:pointer}#modal #mok{background:#2f4a35;color:#fff}
+#page button{border:0;font-family:inherit;cursor:pointer}#page .w-input,#page .w-textarea{-webkit-appearance:none;appearance:none;font-family:inherit;display:block;resize:none}#page [role=button]{cursor:pointer}
+#page .w-picker{position:relative;display:block}#page select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+#page .w-picker:focus-within,#page :focus-visible,button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+#page .w-scroll-view{overflow-x:auto;scrollbar-width:none}
+#status{position:absolute;z-index:11;top:0;left:0;right:0;height:44px;padding:6px 24px 0;display:flex;align-items:center;justify-content:space-between;color:#fffbe2;font:600 15px/1 Helvetica,Arial,sans-serif;pointer-events:none}#status.dark{color:#1a1a1a}#status svg{height:13px;fill:currentColor}
+#capsule{position:absolute;z-index:7;right:10px;top:50px;width:88px;height:32px;display:flex;border:1px solid #ffffff55;border-radius:16px;background:#07140d80}
+#capsule button{flex:1;border:0;background:none;padding:0;color:#fff;cursor:pointer;display:grid;place-items:center;position:relative}#capsule button::before{content:"";position:absolute;inset:-6px 0}#capsule button+button{border-left:1px solid #ffffff40}#capsule svg{width:20px;height:20px;fill:currentColor}
+#splash{position:absolute;inset:0;z-index:6;background:#0b1f15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:22px;padding-bottom:60px}#splash img{width:104px}#splash i{display:flex;gap:8px}#splash b{width:8px;height:8px;background:#f7f1d6;animation:blink 1s infinite}#splash b:nth-child(2){animation-delay:.18s}#splash b:nth-child(3){animation-delay:.36s}@keyframes blink{0%,70%,100%{opacity:.25}35%{opacity:1}}
+#sheet{position:absolute;inset:0;z-index:12;background:#0009;display:flex;align-items:flex-end}#sheet>div{width:100%;background:#f4f4f4;padding:0 0 14px}#sheet button{display:block;width:100%;min-height:54px;border:0;border-bottom:1px solid #e0e0e0;background:#fff;color:#1a1a1a;font:17px/1 Helvetica,Arial,sans-serif;cursor:pointer}#sheet #cancel{margin-top:8px}
+#chat{position:absolute;inset:0;z-index:10;background:#ececec;color:#1a1a1a;font:16px/1.4 Helvetica,"PingFang SC",Arial,sans-serif;display:flex;flex-direction:column}#chat header{padding:52px 16px 12px;text-align:center;font-weight:600;border-bottom:1px solid #d9d9d9}#chat .log{flex:1;padding:18px 14px;overflow:auto}#chat time{display:block;text-align:center;color:#6b6b6b;font-size:13px;margin-bottom:16px}
+#chat .msg{display:flex;gap:10px;margin-bottom:16px}#chat .who{flex:none;width:40px;height:40px;background:#2f6549;color:#fff;display:grid;place-items:center;font-weight:600}#chat p{margin:0;background:#fff;padding:9px 12px;max-width:240px}
+#card{border:0;padding:12px;background:#fff;color:inherit;font:inherit;text-align:left;width:248px;cursor:pointer}#card span{display:flex;align-items:center;gap:8px;font-size:13px;color:#5c5c5c}#card span img{width:24px;height:24px;object-fit:contain;background:#0b1f15;padding:3px}#card strong{display:block;font-weight:400;margin:8px 0}#cardart{display:block;width:100%;height:180px;object-fit:cover}#card small{display:block;border-top:1px solid #e6e6e6;margin-top:10px;padding-top:8px;font-size:13px;color:#6b6b6b}
+#chat footer{padding:12px 14px 22px;border-top:1px solid #d9d9d9;color:#6b6b6b;font-size:14px;text-align:center}
+@media(max-width:480px){#status{display:none}#capsule{top:12px}#chat header{padding-top:16px}}
+@media(max-width:719px){aside{display:none}}
+@media(max-width:480px){body{padding:0}#phone{width:100%;height:100%;border:0;}}
+/*CSS*/
+</style></head><body>
+<main id="phone">
+<div id="scroll"><div id="page"></div></div><div id="status" aria-hidden="true"><span id="clock"></span><svg viewBox="0 0 66 13"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3zM36 1h24v11H36zM61 5h2v3h-2z"/></svg></div>
+<div id="capsule"><button id="more" type="button" aria-label="More options"><svg viewBox="0 0 20 20"><circle cx="3.5" cy="10" r="1.8"/><circle cx="10" cy="10" r="2.8"/><circle cx="16.5" cy="10" r="1.8"/></svg></button><button id="exit" type="button" aria-label="Close the mini program"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.8"/></svg></button></div>
+<div id="splash" role="status"><img id="splashlogo" alt=""><span class="appname"></span><i aria-hidden="true"><b></b><b></b><b></b></i></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Mini program options" hidden><div><button id="share" type="button">Send to chat</button><button id="reload" type="button">Reload</button><button id="cancel" type="button">Cancel</button></div></div>
+<section id="chat" aria-label="Sample chat" hidden><header>Lin, café buyer</header><div class="log"><time>Today</time>
+<div class="msg"><div class="who">L</div><p>Found this. It has a washed Geisha from Costa Rica.</p></div>
+<div class="msg"><div class="who">L</div><button id="card" type="button"><span><img id="cardlogo" alt=""><span class="appname"></span></span><strong>Prize coffee, meet the cafés of China</strong><img id="cardart" alt=""><small>Mini program. Tap to open</small></button></div></div><footer>Sample chat, for the mock-up only</footer></section>
+<div id="toast" role="status" hidden></div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div><b id="mt"></b><p id="mc"></p><span><button id="mno" type="button"></button><button id="mok" type="button"></button></span></div></div></main>
+<aside><img src="PRESSED" alt="Logo: a small tree growing from a coffee cup"><h1>See it as a mini program</h1><ol><li>Use the round button at the top right to close the app and reopen it from a chat.</li><li>Pick a farm lot, then open a café that fits.</li><li>Save a practice pitch and play both sides of the deal.</li><li>Check what the coffee costs once it reaches China.</li></ol><p>Portfolio concept for a WeChat mini program, not affiliated with WeChat. Cafés and farm lots are real, from public sources, and are not partners. Deals are practice only.</p><button id="reset" type="button">Start over</button></aside>
+<script>{
+/*APP*/
+}</script></body></html>
