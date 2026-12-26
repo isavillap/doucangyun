@@ -4,6 +4,12 @@
 
 ![Three phone screens: a sample chat, café matches and landed costs](docs/mockup.jpg)
 
+| In WeChat | Two languages |
+|---|---|
+| ![Recent mini programs, search and service messages](docs/mockups/03-inside-wechat.jpg) | ![The same screen in English and Chinese](docs/mockups/06-two-languages.jpg) |
+
+More boards are in [`docs/mockups`](docs/mockups).
+
 ## The problem
 A farm's auction price says little about what a café in China will pay. Freight, insurance, duty, VAT and clearance all sit in between, and it is hard to tell which cafés would want the coffee.
 

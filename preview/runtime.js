@@ -6,7 +6,7 @@ const req = p => { const k = 'utils/' + p.split('/').pop() + '.js'; if (!cache[k
 const T = v => v === undefined || v === null ? '' : v
 const H = (tag, a, kids) => ({ tag, a, kids: kids.flat(Infinity).filter(k => k !== null && k !== undefined && k !== '') })
 const TAG = { view: 'div', block: 'div', 'scroll-view': 'div', text: 'span', picker: 'label', input: 'input', textarea: 'textarea', button: 'button', image: 'img' }
-const flat = ks => ks.flatMap(k => k.tag === 'block' ? flat(k.kids) : [k])
+const flat = ks => ks.filter(k => k !== null && k !== undefined && k !== '').flatMap(k => k.tag === 'block' ? flat(k.kids) : [k])
 function patch(par, kids, page) {
   kids = flat(kids)
   kids.forEach((v, i) => {
@@ -57,6 +57,7 @@ function show(p, fresh) {
   if (p.onShow) p.onShow()
   $('scroll').scrollTop = fresh ? 0 : p.y || 0
 }
+$('scroll').addEventListener('scroll', () => { const p = top_(); if (p && p.onPageScroll) p.onPageScroll({ scrollTop: $('scroll').scrollTop }) })
 let timer
 const wx = window.wx = {
   getStorageSync: k => { const v = load(k); return v === undefined ? '' : JSON.parse(v) },

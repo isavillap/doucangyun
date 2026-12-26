@@ -1,4 +1,5 @@
 <view class="bg"><image class="photo" src="/images/bg.jpg" mode="aspectFill"></image></view>
+<view class="veil {{scrolled ? 'on' : ''}}"><view class="veil-in" style="height:{{ui.veil}}px"></view></view>
 <view class="head" style="min-height:{{ui.headH}}px">
   <image wx:if="{{ui.main}}" class="art" style="top:{{ui.artTop}}px" src="{{ui.art}}" mode="widthFix"></image>
   <view class="bar {{ui.main ? '' : 'sub'}}" style="padding-top:{{ui.top}}px;padding-right:{{ui.right}}px">

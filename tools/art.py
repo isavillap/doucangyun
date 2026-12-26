@@ -94,18 +94,25 @@ def dots(name, fn, scale, W=640, H=560, cell=20):
     c.fill(); o.write_to_png(OUT+name+'.png')
     Image.open(OUT+name+'.png').convert('RGBA').quantize(16, method=Image.Quantize.FASTOCTREE).save(OUT+name+'.png')
 
-def latte(name='latte', W=640, H=560, cell=20):
-    """A latte from above, placed cell by cell so the heart keeps its notch."""
-    o, c = surf(W, H); rgba(c, (1, .945, .80)); cx, cy = 19, 11
-    heart = ['..###...###..', '.#####.#####.', '#############', '#############', '#############', '.###########.', '..#########..', '...#######...', '....#####....', '.....###.....', '......#......']
+def latte(name='latte', W=640, H=560, cell=16):
+    """A flat white on its saucer, seen at an angle and placed cell by cell."""
+    o, c = surf(W, H); rgba(c, (1, .945, .80)); cx, cy = 25, 8
+    leaf = ['..#.#.#.#....', '...#.#.#.#...', '#############', '...#.#.#.#...', '..#.#.#.#....']
     for j in range(H//cell):
         for i in range(W//cell):
-            x, y = i-cx, j-cy; r = math.hypot(x, y); d = 0; hx, hy = x+6, y+5
-            on = lambda p, q: 0 <= q < len(heart) and 0 <= p < 13 and heart[q][p] == '#'
-            if 8.6 <= r <= 10.6: d = 14                                   # rim
-            elif x > 0 and abs(y) <= 1 and 10.6 < r <= 14.2: d = 14       # handle
-            elif on(hx, hy): d = 14
-            elif r < 8.6 and not any(on(hx+a, hy+b) for a in (-1, 0, 1) for b in (-1, 0, 1)): d = 6   # coffee
+            x, y = i-cx, j-cy; top = math.hypot(x/10.6, y/5.6); d = 0
+            half = 10.6*math.sqrt(max(0, 1-(max(0, y)/12.9)**2.6)) if y <= 12 else -1        # bowl outline
+            h1, h2 = math.hypot((x+11.5)/4.6, (y-5)/4.4), math.hypot((x+11.5)/2.3, (y-5)/2.2)
+            plate = math.hypot(x/15.4, (y-12.2)/5.2)
+            if top <= 1:
+                inner = math.hypot(x/9.1, y/4.4); lx, ly = x+6, y+2
+                poured = 0 <= ly < 5 and 0 <= lx < 13 and leaf[ly][lx] == '#'
+                near = any(0 <= ly+b < 5 and 0 <= lx+a < 13 and leaf[ly+b][lx+a] == '#' for a in (-1, 0, 1) for b in (-1, 0, 1))
+                d = 12 if inner > 1 or poured else 0 if near else 5
+            elif x < 0 and h1 <= 1 and h2 > 1 and x < -9.6: d = 12                   # handle
+            elif y > 0 and top < 1.09 and abs(x) < 9: d = 0                                                  # shadow under the rim
+            elif y > 0 and abs(x) <= half: d = 12 if x < 4 else 9                            # body, lit from the left
+            elif plate <= 1 and y > 6 and (y > 12 or abs(x) > half+1.4) and not h1 <= 1.25: d = 9 if plate > .8 else 5   # saucer
             if d: c.rectangle(i*cell+(cell-d)/2, j*cell+(cell-d)/2, d, d)
     c.fill(); o.write_to_png(OUT+name+'.png')
     Image.open(OUT+name+'.png').convert('RGBA').quantize(16, method=Image.Quantize.FASTOCTREE).save(OUT+name+'.png')
@@ -117,7 +124,7 @@ def beans_photo(path, w=750, h=1500):
     g = np.clip(g/np.percentile(g, 99.3), 0, 1)**.80; g = g[..., None]
     lo, mid, hi = [np.array(c, np.float32)/255 for c in ((5, 15, 10), (22, 58, 41), (92, 142, 112))]
     c = np.where(g < .5, lo+(mid-lo)*g*2, mid+(hi-mid)*(g*2-1))
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); c *= 1-.50*(np.clip(1-yy/(h*.34), 0, 1)**.6*np.clip(1.25-xx/w, 0, 1))[..., None]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); c *= 1-.58*(np.clip(1-yy/(h*.42), 0, 1)**.5)[..., None]
     cv2.imwrite(OUT+'bg.jpg', (np.clip(c, 0, 1)[..., ::-1]*255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 76])
 
 def noise(h, w, sx, sy=None, seed=0):
