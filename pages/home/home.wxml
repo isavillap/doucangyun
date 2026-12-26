@@ -1,0 +1,35 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<view wx:if="{{!side}}" class="pad">
+  <view class="side" data-side="cafe" bindtap="choose"><view class="grow"><view class="side-h">{{t.iCafe}}</view><view class="body">{{t.iCafeT}}</view></view><view class="go">→</view></view>
+  <view class="side" data-side="producer" bindtap="choose"><view class="grow"><view class="side-h">{{t.iFarm}}</view><view class="body">{{t.iFarmT}}</view></view><view class="go">→</view></view>
+  <view class="foot">{{t.sideNote}}</view>
+</view>
+<view wx:else class="pad">
+  <view class="side-h top-gap">{{title}}</view>
+  <view class="body">{{about}}</view>
+  <view wx:if="{{!profile}}"><button class="btn" bindtap="edit">{{t.setUp}}</button><button class="link" bindtap="sample">{{t.useSample}}</button></view>
+  <view class="stats"><view wx:for="{{stats}}" wx:key="k" class="stat"><view class="stat-n">{{item.n}}</view><view class="muted">{{item.name}}</view></view></view>
+
+  <view wx:if="{{todo.length}}"><view class="h2">{{t.needsYou}}</view>
+    <view wx:for="{{todo}}" wx:key="id" class="line" data-id="{{item.id}}" bindtap="openDeal"><view class="grow"><view class="h3">{{item.name}}</view><view class="muted">{{item.sub}}</view></view><view class="go">→</view></view>
+  </view>
+
+  <view wx:if="{{side === 'producer'}}"><view class="h2">{{t.yourLots}}</view>
+    <view wx:for="{{lots}}" wx:key="id" class="lot-row"><view class="row base"><view class="h3 grow">{{item.name}}</view><view class="pct">{{item.score}}</view></view><view class="muted">{{item.sub}}</view>
+      <view class="row acts"><button class="link" data-id="{{item.id}}" bindtap="findFor">{{t.use}}</button><button class="link quiet" data-id="{{item.id}}" bindtap="removeLot">{{t.remove}}</button></view></view>
+    <view wx:if="{{lots.length === 0}}" class="muted">{{t.noLots}}</view>
+    <button class="btn ghost" bindtap="addLot">{{t.add}}</button>
+  </view>
+
+  <view wx:if="{{matches.length}}"><view class="h2">{{matchTitle}}</view>
+    <view wx:for="{{matches}}" wx:key="id" class="line" data-id="{{item.id}}" bindtap="openMatch"><view wx:if="{{item.lead}}" class="seal small-seal">{{item.lead}}</view><view class="grow"><view class="h3">{{item.name}}</view><view class="muted">{{item.sub}}</view></view><view class="pct">{{item.pct}}%</view></view>
+  </view>
+
+  <view wx:if="{{facts.length}}"><view class="row base"><view class="h2 grow">{{cafe ? t.sourcing : t.farmFacts}}</view><button class="link" bindtap="edit">{{t.edit}}</button></view>
+    <view wx:for="{{facts}}" wx:key="k" class="kv"><view class="k">{{item.name}}</view><view class="v">{{item.v}}</view></view>
+  </view>
+  <view class="foot">{{t.sideNote}}</view>
+  <button class="link" bindtap="swap">{{cafe ? t.toFarm : t.toCafe}}</button>
+</view>
+</view>

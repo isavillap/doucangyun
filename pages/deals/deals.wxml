@@ -8,7 +8,7 @@
     <view class="strong">{{item.status}}</view>
   </view>
   <view wx:if="{{groups.length && list.length}}" class="h2">{{t.dealsL}}</view>
-  <view wx:if="{{list.length === 0}}" class="empty"><view class="h2">{{t.noDeals}}</view><view class="body">{{t.noDealsT}}</view><button class="btn" bindtap="find">{{t.find}}</button></view>
+  <view wx:if="{{list.length === 0}}" class="empty"><view class="h2">{{t.noDeals}}</view><view class="body">{{cafe ? t.noDealsCafe : t.noDealsT}}</view><button class="btn" bindtap="find">{{cafe ? t.findLots : t.find}}</button></view>
   <view wx:for="{{list}}" wx:key="id" wx:for-item="d" class="shop" data-id="{{d.id}}" bindtap="open">
     <view class="seal">{{d.char}}</view>
     <view class="grow">

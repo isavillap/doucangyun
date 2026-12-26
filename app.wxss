@@ -137,3 +137,22 @@ button::after { border: none; }
 .sum .cmp-v, .saved { font-family: "Brand medium", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif; }
 .save { margin-top: 48rpx; }
 .saved { font-size: 92rpx; line-height: 1; letter-spacing: -4rpx; }
+
+/* Dashboards and profiles */
+.side { display: flex; align-items: center; gap: 28rpx; padding: 52rpx 0; border-bottom: 1rpx solid rgba(247,241,214,0.3); }
+.side-h, .stat-n, .go, .num { font-family: "Brand medium", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif; }
+.side-h { font-size: 52rpx; line-height: 1.08; letter-spacing: -1.5rpx; }
+.go { font-size: 44rpx; line-height: 1; }
+.top-gap { margin-top: 28rpx; }
+.stats { display: flex; gap: 24rpx; margin-top: 48rpx; padding: 28rpx 0; border-top: 2rpx solid #f7f1d6; border-bottom: 1rpx solid rgba(247,241,214,0.3); }
+.stat { flex: 1; min-width: 0; }
+.stat-n { font-size: 60rpx; line-height: 1; letter-spacing: -2rpx; margin-bottom: 8rpx; }
+.line { display: flex; align-items: center; gap: 24rpx; padding: 24rpx 0; border-top: 1rpx solid rgba(247,241,214,0.18); }
+.h2 + .line, .h2 + .lot-row { margin-top: 20rpx; }
+.small-seal { width: 64rpx; font-size: 54rpx; margin: 0; }
+.lot-row { padding: 24rpx 0 4rpx; border-top: 1rpx solid rgba(247,241,214,0.18); }
+.seal.num { font-size: 58rpx; letter-spacing: -2rpx; line-height: 1.05; }
+.giant.num { font-size: 104rpx; letter-spacing: -5rpx; top: 44rpx; }
+.picks { display: flex; flex-wrap: wrap; gap: 16rpx; margin-top: 16rpx; }
+.pick { min-height: 84rpx; line-height: 80rpx; padding: 0 26rpx; border: 2rpx solid rgba(247,241,214,0.4); }
+.pick.on { background: #f7f1d6; border-color: #f7f1d6; color: #0f2a1d; }

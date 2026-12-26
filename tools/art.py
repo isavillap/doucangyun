@@ -37,20 +37,6 @@ G = lambda v: (v, v, v)
 def cut(ctx, draw, w=16):
     """Clear a margin around a shape, so neighbours stay apart on the coarse grid."""
     ctx.save(); ctx.set_operator(C.OPERATOR_CLEAR); draw(w); ctx.restore(); draw(0)
-def blossom(ctx):
-    # a single open flower with five rounded petals, tilted
-    stem(ctx, [(330, 420), (300, 560), (240, 640), (250, 800)], 24, G(.55)); leaf(ctx, 262, 700, 300, -.35, G(1), G(.5), G(0), .24)
-    for k in range(5):
-        a = .35+k*math.tau/5
-        def petal(w, a=a):
-            ctx.save(); ctx.translate(330, 310); ctx.rotate(a); ctx.translate(168, 0); ctx.scale(1, .62); ctx.arc(0, 0, 138+w, 0, 7); ctx.restore()
-            if not w:
-                g = C.RadialGradient(330, 310, 40, 330, 310, 310); g.add_color_stop_rgba(0, .3, .3, .3, 1); g.add_color_stop_rgba(.5, .62, .62, .62, 1); g.add_color_stop_rgba(.8, 1, 1, 1, 1); ctx.set_source(g)
-            ctx.fill()
-        cut(ctx, petal, 24)
-    ctx.save(); ctx.set_operator(C.OPERATOR_CLEAR); ctx.arc(330, 310, 92, 0, 7); ctx.fill(); ctx.restore()
-    for k in range(5):
-        a = .35+k*math.tau/5; ctx.arc(330+46*math.cos(a), 310+46*math.sin(a), 17, 0, 7); rgba(ctx, G(1)); ctx.fill()
 def beans(ctx):
     def bean(x, y, r, a):
         def body(w):
@@ -117,6 +103,26 @@ def latte(name='latte', W=640, H=560, cell=16):
     c.fill(); o.write_to_png(OUT+name+'.png')
     Image.open(OUT+name+'.png').convert('RGBA').quantize(16, method=Image.Quantize.FASTOCTREE).save(OUT+name+'.png')
 
+def sack(name='sack', W=640, H=560, cell=16):
+    """An open burlap sack heaped with beans, placed cell by cell."""
+    o, c = surf(W, H); rgba(c, (1, .945, .80)); cx = 26
+    for j in range(H//cell):
+        for i in range(W//cell):
+            x, y = i-cx, j; d = 0
+            half = 7.2+4.3*max(0, min(1, (y-10)/9))**.6-(1.6 if y == 26 else 0)
+            bean = math.hypot(x/4.2, (y-19)/3.1); crease = abs((y-19)-.9*math.sin(x*.75)) < .55
+            lip = 8+round(.9*math.sin(x*.55))                                                  # floppy, uneven opening
+            if lip <= y <= lip+2 and abs(x) <= 8.6: d = 12                       # rolled rim
+            elif y < lip and math.hypot(x/7.4, (y-9)/4.6) <= 1:                             # heap of beans
+                d = 12 if (x+2*(y % 4 < 2)) % 4 < 3 and y % 2 else 5
+            elif lip+3 <= y <= 26 and abs(x) <= half:
+                if bean <= 1: d = 0 if crease else 12
+                elif bean <= 1.45: d = 0
+                else: d = 9 if (i+j) % 2 else 6                                                # weave
+            if d: c.rectangle(i*cell+(cell-d)/2, j*cell+(cell-d)/2, d, d)
+    c.fill(); o.write_to_png(OUT+name+'.png')
+    Image.open(OUT+name+'.png').convert('RGBA').quantize(16, method=Image.Quantize.FASTOCTREE).save(OUT+name+'.png')
+
 def beans_photo(path, w=750, h=1500):
     """The bean photo as a deep green duotone, calmer behind the headline."""
     im = cv2.imread(path); H, W = im.shape[:2]; ch = int(H*.80); cw = int(ch*w/h); x, y = int(W*.20), int(H*.12)
@@ -143,5 +149,6 @@ def logo(path):
     d = np.minimum(np.arange(W), W-1-np.arange(W)); e = np.clip(np.minimum(d[None], d[:, None])/110., 0, 1)[..., None]; e = e*e*(3-2*e)
     cv2.imwrite('preview/pressed.jpg', np.clip(c*e+card*(1-e), 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 84])
 logo(sys.argv[1]); beans_photo(sys.argv[2])
-for n, f, k in (('blossom', blossom, .86), ('beans', beans, .74), ('brewer', brewer, .70)): dots(n, f, k)
+for n, f, k in (('beans', beans, .74), ('brewer', brewer, .70)): dots(n, f, k)
 latte()
+sack()

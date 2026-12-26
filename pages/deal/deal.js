@@ -3,13 +3,13 @@ const p2 = n => String(n).padStart(2, '0')
 const when = ms => { const d = new Date(ms); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) }
 ui.page({
   tab: -1, art: 'beans', label: 'dealTitle',
-  data: { t: {}, role: 'seller', d: {}, acts: [], log: [], kg: '', usd: '', error: '' },
-  onLoad(q) { this.id = q.id; const d = store.deal(q.id); this.setData({ kg: String(d.kg), usd: String(d.cents / 100) }) },
+  data: { t: {}, role: 'seller', link: '', d: {}, acts: [], log: [], kg: '', usd: '', error: '' },
+  onLoad(q) { this.id = q.id; const d = store.deal(q.id); this.setData({ role: store.side() === 'cafe' ? 'shop' : 'seller', kg: String(d.kg), usd: String(d.cents / 100) }) },
   onShow() { this.refresh() },
   refresh() {
     const l = i18n.lang(), t = i18n.t(), d = store.deal(this.id), s = store.shop(d.shopId), role = this.data.role
     const acts = flow.actions(d.status, role), other = role === 'seller' ? 'shop' : 'seller'
-        this.setData({ t, error: '', place: s.area[l], link: s.sources[0].url,
+        this.setData({ t, error: '', place: s.area[l], link: s.sources.length ? s.sources[0].url : '',
       d: { shop: s.name, coffee: d.coffee.name, note: d.note, status: t['s_' + d.status], kg: d.kg, price: usd(d.cents), value: usd(Math.round(d.cents * d.kg)) },
       acts: acts.map(k => ({ k, name: t['a_' + k], quiet: k === 'declined' || k === 'withdrawn' })), offering: acts.indexOf('offered') >= 0,
       waiting: !flow.isOpen(d) ? t.closed : flow.actions(d.status, role).length ? '' : t[other === 'shop' ? 'waitShop' : 'waitSeller'],

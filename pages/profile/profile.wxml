@@ -1,0 +1,31 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<view class="pad">
+  <view class="label">{{cafe ? t.cafeName : t.farmName}}</view><input class="field" value="{{name}}" maxlength="60" data-k="name" bindinput="type" />
+  <view class="label">{{t.aboutL}}</view><input class="field" value="{{about}}" maxlength="120" data-k="about" bindinput="type" />
+  <view wx:if="{{cafe}}">
+    <view class="label">{{t.cityL}}</view><picker mode="selector" range="{{cities}}" value="{{city}}" data-k="city" bindchange="pick"><view class="field sel">{{cities[city]}}</view></picker>
+    <view class="label">{{t.roastL}}</view>
+    <view class="seg"><view class="opt {{roasts ? 'on' : ''}}" data-v="yes" bindtap="roast">{{t.roastY}}</view><view class="opt {{roasts ? '' : 'on'}}" data-v="no" bindtap="roast">{{t.roastN}}</view></view>
+    <view class="h2">{{t.sourcing}}</view><view class="muted">{{t.emptyAny}}</view>
+    <view class="label">{{t.p_origin}}</view>
+    <view class="picks"><view wx:for="{{originPicks}}" wx:key="k" class="pick {{item.on ? 'on' : ''}}" data-list="origins" data-k="{{item.k}}" bindtap="toggle">{{item.name}}</view></view>
+    <view class="label">{{t.processL}}</view>
+    <view class="picks"><view wx:for="{{processPicks}}" wx:key="k" class="pick {{item.on ? 'on' : ''}}" data-list="processes" data-k="{{item.k}}" bindtap="toggle">{{item.name}}</view></view>
+    <view class="two">
+      <view class="cell"><view class="label">{{t.minScoreL}}</view><input class="field" type="digit" value="{{minScore}}" data-k="minScore" bindinput="type" /></view>
+      <view class="cell"><view class="label">{{t.monthly}}, kg</view><input class="field" type="digit" value="{{kg}}" data-k="kg" bindinput="type" /></view>
+    </view>
+    <view class="label">{{t.maxL}}</view><input class="field" type="digit" value="{{max}}" data-k="max" bindinput="type" />
+  </view>
+  <view wx:else>
+    <view class="label">{{t.originL}}</view><picker mode="selector" range="{{countries}}" value="{{origin}}" data-k="origin" bindchange="pick"><view class="field sel">{{countries[origin]}}</view></picker>
+    <view class="two">
+      <view class="cell"><view class="label">{{t.regionL}}</view><input class="field" value="{{region}}" maxlength="40" data-k="region" bindinput="type" /></view>
+      <view class="cell"><view class="label">{{t.altL}}</view><input class="field" value="{{altitude}}" maxlength="20" data-k="altitude" bindinput="type" /></view>
+    </view>
+  </view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <button class="btn" bindtap="save">{{t.saveProfile}}</button>
+</view>
+</view>

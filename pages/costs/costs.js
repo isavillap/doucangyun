@@ -1,11 +1,11 @@
 const store = require('../../utils/store'), i18n = require('../../utils/i18n'), ui = require('../../utils/ui'), { landed } = require('../../utils/landed'), { toScaled, cny } = require('../../utils/money')
 const FIELDS = [['kg', 'weightL'], ['usd', 'usdL'], ['freight', 'freightL'], ['ins', 'insL'], ['duty', 'dutyL'], ['vat', 'vatL'], ['clear', 'clearL'], ['fx', 'fxL']]
 ui.page({
-  tab: 2, art: 'beans',
+  tab: 'costs', art: 'beans',
   data: { t: {}, f: { kg: '45', usd: '36', freight: '420', ins: '0.5', duty: '8', vat: '9', clear: '1500', fx: '6.82' }, fields: [], r: null, bars: [] },
   onShow() {
     const c = store.activeCoffee();     if (c && c.id !== this.cid) { this.cid = c.id; this.data.f = Object.assign({}, this.data.f, { kg: String(c.kg), usd: (c.cents / 100).toFixed(2) }) }
-    this.calc()
+    this.setData({ cafe: store.side() === 'cafe' }); this.calc()
   },
   type(e) { this.data.f = Object.assign({}, this.data.f, { [e.currentTarget.dataset.k]: e.detail.value }); this.calc() },
   group() { wx.navigateTo({ url: '/pages/group/group?coffee=' + this.cid }) },

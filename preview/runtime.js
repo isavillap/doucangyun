@@ -69,6 +69,7 @@ const wx = window.wx = {
   navigateTo: o => { const [r, s] = o.url.slice(1).split('?'); top_().y = $('scroll').scrollTop; stack.push(make(r, Object.fromEntries(new URLSearchParams(s || '')))); show(top_(), true) },
   navigateBack: () => { if (stack.length > 1) { stack.pop(); show(top_()) } },
   showToast: o => { $('toast').textContent = o.title; $('toast').hidden = false; clearTimeout(timer); timer = setTimeout(() => { $('toast').hidden = true }, 1500) },
+  pageScrollTo: o => { $('scroll').scrollTop = o.scrollTop },
   setClipboardData: o => { const done = () => wx.showToast({ title: o.data }); try { navigator.clipboard.writeText(o.data).then(done, done) } catch (e) { done() } },
   showModal: o => {
     $('mt').textContent = o.title; $('mc').textContent = o.content; $('mok').textContent = o.confirmText; $('mno').textContent = o.cancelText

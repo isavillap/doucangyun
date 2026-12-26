@@ -5,18 +5,16 @@
   <view wx:for="{{countries}}" wx:key="id" class="chip {{country === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickCountry">{{item.name}}</view>
 </scroll-view>
 <view class="pad">
-  <view wx:for="{{list}}" wx:key="id" class="bag">
-    <view class="row base"><view class="h2 grow flat">{{item.name}}</view><view class="score">{{item.score}}</view></view>
-    <view class="body">{{item.place}}</view>
-    <view class="body">{{item.kind}}</view>
-    <view class="muted">{{item.producer}}{{item.notes}}</view>
-    <view class="row base figures"><view class="grow">{{item.price}}</view><view>{{item.kg}} kg</view></view>
-    <view wx:if="{{item.lot}}" class="muted">{{t.auction}}. {{t.soldL}}: {{item.buyer}}</view>
-    <view class="row acts"><button class="link" data-id="{{item.id}}" bindtap="use">{{t.use}}</button><button class="link" data-id="{{item.id}}" bindtap="group">{{t.groupL}}</button>
-      <button wx:if="{{item.lot}}" class="link quiet" data-url="{{item.url}}" bindtap="copy">{{t.sourceL}}</button>
-      <button wx:else class="link quiet" data-id="{{item.id}}" bindtap="remove">{{t.remove}}</button></view>
+  <button wx:if="{{!cafe}}" class="btn ghost" bindtap="setUp">{{t.setUpFit}}</button>
+  <view wx:for="{{list}}" wx:key="id" class="shop" data-id="{{item.id}}" bindtap="open">
+    <view class="seal num">{{item.score}}</view>
+    <view class="grow">
+      <view class="row"><view class="h3 grow">{{item.name}}</view><view wx:if="{{cafe}}" class="pct">{{item.total}}%</view></view>
+      <view class="muted">{{item.place}}</view>
+      <view class="body">{{item.kind}}</view>
+      <view class="body">{{item.price}}</view>
+    </view>
   </view>
-  <button class="btn ghost" bindtap="add">{{t.add}}</button>
   <view class="foot">{{t.lotNote}}</view>
 </view>
 </view>

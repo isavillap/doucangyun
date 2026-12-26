@@ -23,7 +23,7 @@ ui.page({
     }
     const cur = store.groupFor(c.id), st = cur ? group.status(cur, now) : '', q = cur && group.quote(cur), own = cur ? cur.members[0].grams : mine
     const view = { t, error, started: !!cur, status: st, statusText: st ? t['g_' + st] : '', open: st === 'filling' || st === 'ready', ready: st === 'ready', locked: st === 'locked', expired: st === 'expired',
-      c: { name: c.name, place: data.origins[c.origin][l], vendor: c.producer || t.yourself, price: usd(c.cents) + t.perKg } }
+      c: { name: c.name, place: data.origins[c.origin][l], vendor: store.producerOf(c) || t.yourself, price: usd(c.cents) + t.perKg } }
     if (!error || cur) {
       const total = cur ? group.weight(cur) : 0, use = error ? own : mine
       const alone = group.shipment(c.cents, use), full = group.shipment(c.cents, Math.max(target, total)), nowQ = cur && cur.members.length > 1 && total < target ? group.shipment(c.cents, total) : null

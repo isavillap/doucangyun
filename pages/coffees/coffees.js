@@ -1,24 +1,15 @@
 const store = require('../../utils/store'), i18n = require('../../utils/i18n'), ui = require('../../utils/ui'), data = require('../../utils/data'), { usd } = require('../../utils/money')
 ui.page({
-  tab: 1, art: 'blossom',
-  data: { t: {}, list: [], country: '', countries: [] },
+  tab: 'coffees', art: 'sack',
+  data: { t: {}, list: [], country: '', countries: [], cafe: null },
   onShow() { this.refresh() },
   refresh() {
-    const l = i18n.lang(), t = i18n.t(), all = store.coffees(), pick = this.data.country
-    this.setData({ t, countries: Object.keys(data.origins).filter(k => all.some(c => c.origin === k)).map(k => ({ id: k, name: data.origins[k][l] })),
-      list: all.filter(c => !pick || c.origin === pick).map(c => ({
-        id: c.id, name: c.name, score: c.score, lot: !!c.lot, kg: c.kg, notes: c.notes, producer: c.producer || '', buyer: c.buyer || '', url: c.source ? c.source.url : '',
-        place: data.origins[c.origin][l] + (c.region ? ', ' + c.region : ''), kind: data.varieties[c.variety][l] + ', ' + data.processes[c.process][l],
-        price: c.lot ? usd(c.bid) + t.perLb : usd(c.cents) + t.perKg })) })
+    const l = i18n.lang(), t = i18n.t(), all = store.coffees()
+    this.setData({ t, cafe: store.cafe(), countries: Object.keys(data.origins).filter(k => all.some(c => c.origin === k)).map(k => ({ id: k, name: data.origins[k][l] })),
+      list: store.rankedLots(this.data.country).map(r => ({ id: r.lot.id, name: r.lot.name, score: Math.round(r.lot.score), total: r.fit ? r.fit.total : 0,
+        place: data.origins[r.lot.origin][l] + (r.lot.region ? ', ' + r.lot.region : ''), kind: data.varieties[r.lot.variety][l] + ', ' + data.processes[r.lot.process][l], price: usd(r.lot.cents) + t.perKg + ', ' + r.lot.kg + ' kg' })) })
   },
   pickCountry(e) { this.data.country = e.currentTarget.dataset.id; this.setData({ country: this.data.country }); this.refresh() },
-  add() { wx.navigateTo({ url: '/pages/coffee-form/coffee-form' }) },
-  copy(e) { wx.setClipboardData({ data: e.currentTarget.dataset.url }) },
-  group(e) { wx.navigateTo({ url: '/pages/group/group?coffee=' + e.currentTarget.dataset.id }) },
-  use(e) { store.setActive(e.currentTarget.dataset.id); wx.switchTab({ url: '/pages/shops/shops' }) },
-  remove(e) {
-    const id = e.currentTarget.dataset.id, t = this.data.t
-    wx.showModal({ title: t.removeQ, content: t.removeT, confirmText: t.remove, cancelText: t.cancel, confirmColor: '#2f4a35',
-      success: r => { if (r.confirm) { store.removeCoffee(id); this.refresh() } } })
-  }
+  open(e) { wx.navigateTo({ url: '/pages/lot/lot?id=' + e.currentTarget.dataset.id }) },
+  setUp() { wx.navigateTo({ url: '/pages/profile/profile' }) }
 })

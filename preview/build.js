@@ -54,7 +54,7 @@ js += '};const PAGES={'
 for (const p of conf.pages) js += `${JSON.stringify(p)}:{js:function(Page,require){${read(p + '.js')}\n},view:function(S,H,T){with(S){return ${list(parse(wxml(p)))}}}},`
 const uri = f => 'data:image/' + (f.endsWith('jpg') ? 'jpeg' : 'png') + ';base64,' + fs.readFileSync(path.join(root, f)).toString('base64')
 const imgs = {}
-for (const f of ['bg.jpg', 'logo-light.png', 'latte.png', 'blossom.png', 'beans.png', 'brewer.png']) imgs['/images/' + f] = uri('images/' + f)
+for (const f of ['bg.jpg', 'logo-light.png', 'latte.png', 'sack.png', 'beans.png', 'brewer.png']) imgs['/images/' + f] = uri('images/' + f)
 js += '};const IMAGES=' + JSON.stringify(imgs) + ';const CONF=' + JSON.stringify(conf) + ';'
 const html = read('preview/shell.html').replace('/*CSS*/', () => css(read('app.wxss').replace(/@import "([^"]+)";/g, (_, f) => read(f)))).replace('PRESSED', uri('preview/pressed.jpg')).replace('/*APP*/', () => js + read('preview/runtime.js'))
 fs.writeFileSync(path.join(root, 'preview/index.html'), html)

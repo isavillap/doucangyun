@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/home/home",
     "pages/shops/shops",
     "pages/coffees/coffees",
     "pages/costs/costs",
@@ -7,7 +8,9 @@
     "pages/shop/shop",
     "pages/coffee-form/coffee-form",
     "pages/deal/deal",
-    "pages/group/group"
+    "pages/group/group",
+    "pages/profile/profile",
+    "pages/lot/lot"
   ],
   "window": {
     "navigationStyle": "custom",
@@ -22,12 +25,16 @@
     "borderStyle": "black",
     "list": [
       {
+        "pagePath": "pages/home/home",
+        "text": "Home"
+      },
+      {
         "pagePath": "pages/shops/shops",
         "text": "Cafés"
       },
       {
         "pagePath": "pages/coffees/coffees",
-        "text": "My coffee"
+        "text": "Coffees"
       },
       {
         "pagePath": "pages/costs/costs",

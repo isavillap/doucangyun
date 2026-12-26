@@ -40,7 +40,7 @@ test('pitching twice does not create two deals', () => {
 test('English and Chinese have the same strings', () => assert.deepEqual(Object.keys(packs.en).sort(), Object.keys(packs.zh).sort()))
 test('every image a page uses exists', () => {
   const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..')
-  for (const f of ['bg.jpg', 'logo-light.png', 'latte.png', 'blossom.png', 'beans.png', 'brewer.png']) assert.ok(fs.existsSync(path.join(root, 'images', f)), f)
+  for (const f of ['bg.jpg', 'logo-light.png', 'latte.png', 'sack.png', 'beans.png', 'brewer.png']) assert.ok(fs.existsSync(path.join(root, 'images', f)), f)
 })
 
 const group = require('../utils/group')
@@ -62,4 +62,23 @@ test('a group locks only when full, on time and with company', () => {
   g = group.join(g, 's1', 40000, 1); assert.equal(group.status(g, 1), 'ready'); assert.throws(() => group.join(g, 's2', 200000, 1))
   assert.equal(group.status(g, 15 * group.DAY), 'expired'); assert.throws(() => group.lock(g, 15 * group.DAY))
   g = group.lock(g, 1); assert.throws(() => group.join(g, 's2', 20000, 2))
+})
+
+const sourcing = require('../utils/sourcing')
+test('a café profile scores lots by its own wishes', () => {
+  const w = sourcing.SAMPLES.cafe, by = id => data.lots.find(c => c.id === id), level = (id, k) => sourcing.fit(by(id), w).parts.find(p => p.key === k).level
+  assert.equal(sourcing.fit(by('cascada'), w).total, 100)
+  assert.equal(level('margaritas', 'process'), 'no'); assert.equal(level('roble', 'price'), 'no')
+  assert.equal(sourcing.fit(by('roble'), { origins: [], processes: [] }).total, 100)
+  assert.equal(Object.values(sourcing.WEIGHTS).reduce((a, b) => a + b), 100)
+})
+test('either side can start a deal, and each sees who must answer', () => {
+  store.saveCafe(sourcing.SAMPLES.cafe); store.setSide('cafe')
+  const d = store.requestSample(data.lots[0]); assert.equal(store.requestSample(data.lots[0]).id, d.id)
+  assert.equal(d.status, 'sample_requested'); assert.ok(flow.needs(d, 'seller')); assert.ok(!flow.needs(d, 'shop'))
+  assert.ok(store.sideDeals().every(x => x.shopId === 'me')); store.setSide('producer'); assert.ok(store.sideDeals().length > 1)
+})
+test('a café made here shows up for producers, scored by its profile', () => {
+  const r = store.rankedShops(data.lots.find(c => c.id === 'cascada'), '').find(x => x.shop.id === 'me')
+  assert.equal(r.match.total, 100); assert.equal(store.shop('me').name, 'Sample Café')
 })

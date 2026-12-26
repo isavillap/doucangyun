@@ -8,10 +8,17 @@
 |---|---|
 | ![Recent mini programs, search and service messages](docs/mockups/03-inside-wechat.jpg) | ![The same screen in English and Chinese](docs/mockups/06-two-languages.jpg) |
 
+![Café and producer dashboards](docs/mockups/10-two-sides.jpg)
+
 More boards are in [`docs/mockups`](docs/mockups).
 
 ## The problem
 A farm's auction price says little about what a café in China will pay. Freight, insurance, duty, VAT and clearance all sit in between, and it is hard to tell which cafés would want the coffee.
+
+## Two sides
+- **Cafés** set up a profile with the origins, processing, cup score, price and monthly weight they want. Every lot then gets a fit score, and they can ask for samples or start a group order.
+- **Producers** set up a farm profile, list lots, and see which cafés suit them.
+- Each side has its own dashboard, showing what needs an answer, open deals and their value. Either side can start a deal.
 
 ## What it does
 - **Landed cost:** takes a lot from its auction price to cost per kg and per cup in yuan, showing every step.
@@ -27,7 +34,7 @@ A farm's auction price says little about what a café in China will pay. Freight
 - Every café and farm lot has a source link (`utils/data.js`).
 
 ## Limits
-This is a front-end concept and has not been released on WeChat. It has no accounts, server or payments, and data stays on one device, so group members are sample cafés. Freight, tax and exchange rates are samples. The cafés and farms are real, from public sources, and are not partners. It is not affiliated with WeChat.
+This is a front-end concept and has not been released on WeChat. It has no accounts, server or payments, and data stays on one device, so group members are sample cafés and one person plays both sides. Freight, tax and exchange rates are samples. The cafés and farms are real, from public sources, and are not partners. It is not affiliated with WeChat.
 
 ## Run it
 1. Install WeChat DevTools and choose Import Project.
@@ -36,6 +43,7 @@ This is a front-end concept and has not been released on WeChat. It has no accou
 `npm test` runs the logic tests. `npm run preview` rebuilds `preview/index.html`, which runs in any browser.
 
 ## How it works
+- `utils/sourcing.js`: fit score from a café's own wishes, where an empty preference means anything goes
 - `utils/match.js`: fit score out of 100 from published facts only; gaps show as No data
 - `utils/landed.js`, `utils/money.js`: landed cost in whole cents and fen, with no floating-point money
 - `utils/dealflow.js`: which side may move a deal, and to which step, with a dated history

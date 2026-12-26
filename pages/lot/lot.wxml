@@ -1,0 +1,32 @@
+<include src="../../templates/top.wxml"/>
+<view class="win">
+<view class="hero cover">
+  <view class="giant num">{{c.score}}</view>
+  <view class="h1">{{c.name}}</view>
+  <view class="small">{{c.place}}</view>
+</view>
+<view class="pad">
+  <view class="saved top-gap">{{lands}}</view><view class="body">{{landsText}}</view>
+  <button wx:if="{{dealId}}" class="btn" bindtap="view">{{t.view}}</button>
+  <button wx:else class="btn" bindtap="request">{{t.a_sample_requested}}</button>
+  <button class="btn ghost" bindtap="group">{{t.groupL}}</button>
+  <view wx:if="{{warn}}" class="notice">{{warn}}</view>
+
+  <view wx:if="{{cafe}}">
+    <view class="row base"><view class="h2 grow">{{t.whyYou}}</view><view class="pct">{{total}}%</view></view>
+    <view class="top-gap"><view wx:for="{{parts}}" wx:key="key" class="fit"><view class="k">{{item.name}}</view><view class="mark {{item.level}}"></view><view class="v">{{item.word}}</view></view></view>
+  </view>
+  <button wx:else class="link" bindtap="setUp">{{t.setUpFit}}</button>
+
+  <view class="h2">{{t.lotFacts}}</view>
+  <view class="kv"><view class="k">{{t.farmL}}</view><view class="v">{{c.producer}}</view></view>
+  <view class="kv"><view class="k">{{t.varietyL}}</view><view class="v">{{c.variety}}</view></view>
+  <view class="kv"><view class="k">{{t.processL}}</view><view class="v">{{c.process}}</view></view>
+  <view class="kv"><view class="k">{{t.priceL}}</view><view class="v">{{c.price}}</view></view>
+  <view class="kv"><view class="k">{{t.lotSize}}</view><view class="v">{{c.kg}}</view></view>
+  <view wx:if="{{c.notes}}" class="kv"><view class="k">{{t.tasteL}}</view><view class="v">{{c.notes}}</view></view>
+  <view wx:if="{{c.buyer}}" class="kv"><view class="k">{{t.soldL}}</view><view class="v">{{c.buyer}}</view></view>
+  <view wx:if="{{c.source}}" class="kv mid"><view class="k">{{t.sourceL}}</view><view class="v">{{c.source}}</view><button class="link" bindtap="copy">{{t.copy}}</button></view>
+  <view class="foot">{{t.locked}}</view>
+</view>
+</view>

@@ -3,6 +3,7 @@ const O = Object.keys(data.origins), R = Object.keys(data.processes), V = Object
 ui.page({
   tab: -1, art: 'beans', label: 'formTitle',
   data: { t: {}, name: '', score: '', kg: '', usd: '', notes: '', o: 0, p: 0, v: 0, varieties: [], origins: [], processes: [], error: '' },
+  onLoad() { const f = store.farm(); if (f) this.setData({ o: Math.max(0, O.indexOf(f.origin)) }) },
   onShow() {
     const l = i18n.lang();     this.setData({ t: i18n.t(), origins: O.map(k => data.origins[k][l]), processes: R.map(k => data.processes[k][l]), varieties: V.map(k => data.varieties[k][l]) })
   },
@@ -13,6 +14,6 @@ ui.page({
     const error = !d.name.trim() ? t.eName : score === null || score > 10000 ? t.eScore : !kg ? t.eKg : !cents ? t.eUsd : ''
     if (error) return this.setData({ error })
     store.addCoffee({ name: d.name.trim(), origin: O[d.o], process: R[d.p], variety: V[d.v], score: score / 100, kg: kg / 10, cents, notes: d.notes.trim() })
-    wx.switchTab({ url: '/pages/shops/shops' })
+    wx.switchTab({ url: '/pages/home/home' })
   }
 })
